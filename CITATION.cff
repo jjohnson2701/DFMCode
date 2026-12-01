@@ -7,6 +7,7 @@ authors:
     given-names: Joel
     orcid: "https://orcid.org/0000-0001-6481-7771"
 license: MIT
+doi: 10.5281/zenodo.24729100
 repository-code: "https://github.com/jjohnson2701/DFMCode"
 references:
   - type: dataset
