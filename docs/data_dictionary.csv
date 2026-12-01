@@ -1,0 +1,48 @@
+column,type,files,description,non_null
+country,string,DFM; DFMS; station matches,"Country code (""USA"" or ""BRA"")",USA 100.0% / Brazil 100.0% of DFM rows
+agency,string,DFM; DFMS,"Agency code (""USGS"" or ""ANA"")",USA 100.0% / Brazil 100.0% of DFM rows
+site_no,string,DFM; DFMS; station matches,Station identifier (USGS site number or ANA station code),USA 100.0% / Brazil 100.0% of DFM rows
+station_name,string,DFM; DFMS,Station name,USA 100.0% / Brazil 100.0% of DFM rows
+state,string,DFM; DFMS; station matches,State or region code (2-letter; US FIPS or Brazilian state abbreviation); empty for one station in the station-matches file (USA 05020500),"100.0% of DFM rows; 4,768 of 4,769 stations"
+station_lat,float,DFM; DFMS; station matches,"Latitude (decimal degrees, NAD83 / SIRGAS 2000)",USA 100.0% / Brazil 100.0% of DFM rows
+station_long,float,DFM; DFMS; station matches,"Longitude (decimal degrees, NAD83 / SIRGAS 2000)",USA 100.0% / Brazil 100.0% of DFM rows
+measurement_datetime_utc,timestamp,DFM; DFMS,"Measurement date and time, UTC (timestamp in Parquet; ISO 8601 text in CSV)",USA 100.0% / Brazil 100.0% of DFM rows
+measurement_nu,string,DFM; DFMS,Measurement number (unique per station),USA 100.0% / Brazil 100.0% of DFM rows
+discharge_m3s,float,DFM; DFMS,Discharge (m³/s),USA 100.0% / Brazil 100.0% of DFM rows
+data_quality_flag,string,DFM; DFMS,"Record flag. ""pass"" (4,990,405 rows); ""extreme_qva_ratio"" = velocity x area differs from discharge by a factor above 100 (5,130; USA 5,017, Brazil 113); ""extreme_geometry"" = width > 10000 m, area > 1000000 m2, depth > 200 m or |velocity| > 10 m/s (596; USA 568, Brazil 28); ""entry_error"" = Brazilian records with width above 5 km, confirmed as entry errors (7). No record is removed",USA 100.0% / Brazil 100.0% of DFM rows
+measured_width_m,float,DFM; DFMS,Channel width (m),USA 81.5% / Brazil 99.9% of DFM rows
+measured_area_m2,float,DFM; DFMS,Cross-sectional area (m²),USA 81.6% / Brazil 99.9% of DFM rows
+measured_velocity_ms,float,DFM; DFMS,Mean velocity (m/s),USA 82.4% / Brazil 99.9% of DFM rows
+calculated_depth_m,float,DFM; DFMS,"Mean depth (m), computed as area ÷ width",USA 79.9% / Brazil 99.9% of DFM rows
+gage_height_m,float,DFM; DFMS,Gage height / water surface elevation (m),USA 92.0% / Brazil 100.0% of DFM rows
+drainage_area_km2,float,DFM; DFMS; station matches,Upstream drainage area (km²); from NWIS (US) or ANA inventory (BR),USA 90.1% / Brazil 99.8% of DFM rows
+altitude_m,float,DFM; DFMS; station matches,Station altitude (m),USA 90.6% / Brazil 81.1% of DFM rows
+chan_nu,string,DFM; DFMS,Channel number for multi-channel measurements,USA 100.0% / Brazil 0.0% of DFM rows
+measured_rating_diff,string,DFM; DFMS,USGS quality rating (Excellent / Good / Fair / Poor / Unspecified),USA 100.0% / Brazil 0.0% of DFM rows
+control_type_cd,string,DFM; DFMS,Control condition code,USA 70.4% / Brazil 0.0% of DFM rows
+meas_type,string,DFM; DFMS,"Measurement type (WADE, CWAY, CRAN, BRDS, MBOT, BOAT, ICE, BRUS, UNSP, OTHR)",USA 99.9% / Brazil 0.0% of DFM rows
+streamflow_method,string,DFM; DFMS,"Streamflow measurement method (e.g., QSCMM conventional; QADCP acoustic)",USA 99.9% / Brazil 0.0% of DFM rows
+q_meas_used_fg,string,DFM; DFMS,Flag indicating whether measurement was used for the rating curve,USA 100.0% / Brazil 0.0% of DFM rows
+meas_location_cd,string,DFM; DFMS,Measurement location code relative to gage (UPST/DNST/ATGA/UNSP),USA 99.8% / Brazil 0.0% of DFM rows
+meas_location_dist_m,float,DFM; DFMS,"Distance from gauge to measurement location (m), as reported; 33 values above 50 km are source entry errors and are left as reported",USA 24.2% / Brazil 0.0% of DFM rows
+chan_stability,string,DFM; DFMS,Channel-bed stability (FIRM/SOFT/UNSP),USA 99.8% / Brazil 0.0% of DFM rows
+chan_material,string,DFM; DFMS,Channel-bed material (SAND/GRVL/silt/CBLS/LDGE/BLDR/UNSP),USA 99.8% / Brazil 0.0% of DFM rows
+velocity_method,string,DFM; DFMS,"Velocity instrument code (VELC current meter, VADCP ADCP, VADV, VPAA, VPYG)",USA 93.3% / Brazil 0.0% of DFM rows
+river_name,string,DFM; DFMS,River name (from ANA inventory),USA 0.0% / Brazil 100.0% of DFM rows
+sub_basin_code,float,DFM; DFMS,ANA sub-basin code,USA 0.0% / Brazil 100.0% of DFM rows
+municipality,string,DFM; DFMS,Municipality name (from ANA inventory),USA 0.0% / Brazil 100.0% of DFM rows
+node_id,int64,DFMS; station matches,SWORD v17b node identifier,100.0% of DFMS rows / 100.0% of stations
+reach_id,int64,DFMS; station matches,SWORD v17b reach identifier,100.0% of DFMS rows / 100.0% of stations
+swot_obs,int64,DFMS; station matches,Max number of SWOT passes intersecting the matched reach per 21-day orbit cycle,100.0% of DFMS rows / 100.0% of stations
+swot_orbit,string,DFMS; station matches,List of SWOT orbit tracks intersecting the matched reach per 21-day cycle,100.0% of DFMS rows / 100.0% of stations
+match_dist_m,float,DFMS; station matches,Distance from station to matched SWORD node (m),100.0% of DFMS rows / 100.0% of stations
+sword_width_m,float,DFMS; station matches,SWORD river width at matched node (m),100.0% of DFMS rows / 100.0% of stations
+sword_facc_km2,float,DFMS; station matches,Maximum SWORD flow accumulation at matched node (km²),100.0% of DFMS rows / 100.0% of stations
+sword_lakeflag,int64,DFMS; station matches,"GRWL water-body flag (0=river, 1=lake/reservoir, 2=canal, 3=tidally influenced river); flags 1 and 2 remain only where a reviewer kept the pair (84 stations)",100.0% of DFMS rows / 100.0% of stations
+sword_strm_order,int64,DFMS; station matches,Strahler stream order from SWORD v17b; -9999 where SWORD has no value (51 stations),100.0% of DFMS rows / 100.0% of stations
+sword_river_name,string,DFMS; station matches,River name(s) from SWORD (semicolon-separated if multiple),100.0% of DFMS rows / 100.0% of stations
+da_ratio,float,DFMS; station matches,"Drainage-area difference |DA - facc| / max(DA, facc), station drainage area (USGS or ANA) against SWORD flow accumulation; empty when the station has no drainage area",93.5% of DFMS rows / 74.8% of stations
+filter_path,string,DFMS; station matches,"How the pair entered DFMS: ""manual_add"" = a reviewer confirmed the pair (4,669 stations); ""distance_only"" = passed the distance rule, no drainage area, not reviewed (98); ""distance_and_da"" = passed the distance and drainage-area rules, not reviewed (2)",100.0% of DFMS rows / 100.0% of stations
+manual_review_flag,string,DFMS; station matches,"""review_distance_only"" for the 98 stations that entered by the distance rule alone and were not reviewed; empty otherwise",2.6% of DFMS rows / 2.1% of stations
+last_measurement_date,timestamp,DFMS; station matches,"Most recent field measurement at this station, UTC (timestamp in Parquet; ISO 8601 text in CSV)",100.0% of DFMS rows / 100.0% of stations
+station_active_swot_era,bool,DFMS; station matches,True if station has ≥1 measurement after April 2023,100.0% of DFMS rows / 100.0% of stations

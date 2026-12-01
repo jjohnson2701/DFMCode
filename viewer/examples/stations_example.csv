@@ -1,0 +1,4 @@
+site_no,lat,lon,station_name,note
+01470500,,,,"USGS number only: located via the USGS API"
+02333970,,,,
+,29.9500,-90.0700,"Mississippi River point (lat/lon only)",

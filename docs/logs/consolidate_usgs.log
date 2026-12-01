@@ -1,0 +1,113 @@
+2026-01-25 22:05:59,632 - INFO - ============================================================
+2026-01-25 22:05:59,632 - INFO - CONSOLIDATE ALL US DISCHARGE FIELD MEASUREMENTS
+2026-01-25 22:05:59,632 - INFO - ============================================================
+2026-01-25 22:05:59,632 - INFO - Start time: 2026-01-25 22:05:59.632910
+2026-01-25 22:05:59,891 - INFO - Found 73,833 RDB files to process
+2026-01-25 22:05:59,891 - INFO - Loading station metadata from <ROOT>/SWOT_vol2/usgs_data/all_stations.csv
+2026-01-25 22:06:25,390 - INFO - Loaded metadata for 1,746,592 stations
+2026-01-25 22:06:25,391 - INFO - Processing with 8 workers...
+2026-01-25 22:06:28,669 - INFO - Progress: 1,000/73,833 files (1.4%)
+2026-01-25 22:06:28,886 - INFO - Progress: 2,000/73,833 files (2.7%)
+2026-01-25 22:06:29,174 - INFO - Progress: 3,000/73,833 files (4.1%)
+2026-01-25 22:06:29,382 - INFO - Progress: 4,000/73,833 files (5.4%)
+2026-01-25 22:06:29,538 - INFO - Progress: 5,000/73,833 files (6.8%)
+2026-01-25 22:06:29,803 - INFO - Progress: 6,000/73,833 files (8.1%)
+2026-01-25 22:06:30,061 - INFO - Progress: 7,000/73,833 files (9.5%)
+2026-01-25 22:06:30,361 - INFO - Progress: 8,000/73,833 files (10.8%)
+2026-01-25 22:06:30,533 - INFO - Progress: 9,000/73,833 files (12.2%)
+2026-01-25 22:06:30,751 - INFO - Progress: 10,000/73,833 files (13.5%)
+2026-01-25 22:06:31,026 - INFO - Progress: 11,000/73,833 files (14.9%)
+2026-01-25 22:06:31,180 - INFO - Progress: 12,000/73,833 files (16.3%)
+2026-01-25 22:06:31,495 - INFO - Progress: 13,000/73,833 files (17.6%)
+2026-01-25 22:06:31,728 - INFO - Progress: 14,000/73,833 files (19.0%)
+2026-01-25 22:06:31,985 - INFO - Progress: 15,000/73,833 files (20.3%)
+2026-01-25 22:06:32,195 - INFO - Progress: 16,000/73,833 files (21.7%)
+2026-01-25 22:06:32,377 - INFO - Progress: 17,000/73,833 files (23.0%)
+2026-01-25 22:06:32,598 - INFO - Progress: 18,000/73,833 files (24.4%)
+2026-01-25 22:06:32,843 - INFO - Progress: 19,000/73,833 files (25.7%)
+2026-01-25 22:06:33,147 - INFO - Progress: 20,000/73,833 files (27.1%)
+2026-01-25 22:06:33,317 - INFO - Progress: 21,000/73,833 files (28.4%)
+2026-01-25 22:06:33,526 - INFO - Progress: 22,000/73,833 files (29.8%)
+2026-01-25 22:06:33,700 - INFO - Progress: 23,000/73,833 files (31.2%)
+2026-01-25 22:06:33,832 - INFO - Progress: 24,000/73,833 files (32.5%)
+2026-01-25 22:06:34,011 - INFO - Progress: 25,000/73,833 files (33.9%)
+2026-01-25 22:06:34,225 - INFO - Progress: 26,000/73,833 files (35.2%)
+2026-01-25 22:06:34,413 - INFO - Progress: 27,000/73,833 files (36.6%)
+2026-01-25 22:06:34,567 - INFO - Progress: 28,000/73,833 files (37.9%)
+2026-01-25 22:06:34,724 - INFO - Progress: 29,000/73,833 files (39.3%)
+2026-01-25 22:06:34,906 - INFO - Progress: 30,000/73,833 files (40.6%)
+2026-01-25 22:06:35,109 - INFO - Progress: 31,000/73,833 files (42.0%)
+2026-01-25 22:06:35,387 - INFO - Progress: 32,000/73,833 files (43.3%)
+2026-01-25 22:06:35,588 - INFO - Progress: 33,000/73,833 files (44.7%)
+2026-01-25 22:06:35,783 - INFO - Progress: 34,000/73,833 files (46.0%)
+2026-01-25 22:06:36,108 - INFO - Progress: 35,000/73,833 files (47.4%)
+2026-01-25 22:06:36,337 - INFO - Progress: 36,000/73,833 files (48.8%)
+2026-01-25 22:06:36,685 - INFO - Progress: 37,000/73,833 files (50.1%)
+2026-01-25 22:06:37,129 - INFO - Progress: 38,000/73,833 files (51.5%)
+2026-01-25 22:06:37,408 - INFO - Progress: 39,000/73,833 files (52.8%)
+2026-01-25 22:06:37,704 - INFO - Progress: 40,000/73,833 files (54.2%)
+2026-01-25 22:06:37,910 - INFO - Progress: 41,000/73,833 files (55.5%)
+2026-01-25 22:06:38,112 - INFO - Progress: 42,000/73,833 files (56.9%)
+2026-01-25 22:06:38,408 - INFO - Progress: 43,000/73,833 files (58.2%)
+2026-01-25 22:06:38,801 - INFO - Progress: 44,000/73,833 files (59.6%)
+2026-01-25 22:06:39,078 - INFO - Progress: 45,000/73,833 files (60.9%)
+2026-01-25 22:06:39,357 - INFO - Progress: 46,000/73,833 files (62.3%)
+2026-01-25 22:06:39,703 - INFO - Progress: 47,000/73,833 files (63.7%)
+2026-01-25 22:06:39,925 - INFO - Progress: 48,000/73,833 files (65.0%)
+2026-01-25 22:06:40,169 - INFO - Progress: 49,000/73,833 files (66.4%)
+2026-01-25 22:06:40,352 - INFO - Progress: 50,000/73,833 files (67.7%)
+2026-01-25 22:06:40,558 - INFO - Progress: 51,000/73,833 files (69.1%)
+2026-01-25 22:06:40,777 - INFO - Progress: 52,000/73,833 files (70.4%)
+2026-01-25 22:06:40,991 - INFO - Progress: 53,000/73,833 files (71.8%)
+2026-01-25 22:06:41,149 - INFO - Progress: 54,000/73,833 files (73.1%)
+2026-01-25 22:06:41,304 - INFO - Progress: 55,000/73,833 files (74.5%)
+2026-01-25 22:06:41,490 - INFO - Progress: 56,000/73,833 files (75.8%)
+2026-01-25 22:06:41,620 - INFO - Progress: 57,000/73,833 files (77.2%)
+2026-01-25 22:06:41,973 - INFO - Progress: 58,000/73,833 files (78.6%)
+2026-01-25 22:06:42,133 - INFO - Progress: 59,000/73,833 files (79.9%)
+2026-01-25 22:06:42,280 - INFO - Progress: 60,000/73,833 files (81.3%)
+2026-01-25 22:06:42,473 - INFO - Progress: 61,000/73,833 files (82.6%)
+2026-01-25 22:06:42,601 - INFO - Progress: 62,000/73,833 files (84.0%)
+2026-01-25 22:06:42,758 - INFO - Progress: 63,000/73,833 files (85.3%)
+2026-01-25 22:06:42,927 - INFO - Progress: 64,000/73,833 files (86.7%)
+2026-01-25 22:06:43,115 - INFO - Progress: 65,000/73,833 files (88.0%)
+2026-01-25 22:06:43,286 - INFO - Progress: 66,000/73,833 files (89.4%)
+2026-01-25 22:06:43,415 - INFO - Progress: 67,000/73,833 files (90.7%)
+2026-01-25 22:06:43,542 - INFO - Progress: 68,000/73,833 files (92.1%)
+2026-01-25 22:06:43,677 - INFO - Progress: 69,000/73,833 files (93.5%)
+2026-01-25 22:06:43,853 - INFO - Progress: 70,000/73,833 files (94.8%)
+2026-01-25 22:06:44,022 - INFO - Progress: 71,000/73,833 files (96.2%)
+2026-01-25 22:06:44,156 - INFO - Progress: 72,000/73,833 files (97.5%)
+2026-01-25 22:06:44,315 - INFO - Progress: 73,000/73,833 files (98.9%)
+2026-01-25 22:06:44,446 - INFO - Progress: 73,833/73,833 files (100.0%)
+2026-01-25 22:06:44,534 - INFO - Processing complete: 73,776 files with data, 57 empty/errors
+2026-01-25 22:06:44,534 - INFO - Concatenating all measurements...
+2026-01-25 22:06:45,473 - INFO - Total measurements: 4,668,662
+2026-01-25 22:08:54,300 - INFO - Joining with station metadata...
+2026-01-25 22:09:07,799 - INFO - Saving to <ROOT>/SWOT/data/List1_DFM/usgs_dfm_all_measurements.csv...
+2026-01-25 22:09:59,498 - INFO - Also saved to <ROOT>/SWOT/data/List1_DFM/usgs_dfm_all_measurements.parquet
+2026-01-25 22:09:59,498 - INFO - 
+2026-01-25 22:09:59,498 - INFO - ============================================================
+2026-01-25 22:09:59,498 - INFO - SUMMARY STATISTICS
+2026-01-25 22:09:59,499 - INFO - ============================================================
+2026-01-25 22:09:59,499 - INFO - Total measurements: 4,670,518
+2026-01-25 22:09:59,670 - INFO - Unique stations: 73,776
+2026-01-25 22:09:59,932 - INFO - Date range: could not compute (Tz-aware datetime.datetime cannot be converted to datetime64 unless utc=True, at position 40)
+2026-01-25 22:09:59,961 - INFO - 
+2026-01-25 22:09:59,962 - INFO - Data completeness:
+2026-01-25 22:09:59,967 - INFO -   discharge_m3s: 100.0%
+2026-01-25 22:09:59,973 - INFO -   measured_width_m: 81.3%
+2026-01-25 22:09:59,977 - INFO -   measured_area_m2: 81.4%
+2026-01-25 22:09:59,982 - INFO -   measured_velocity_ms: 82.2%
+2026-01-25 22:09:59,987 - INFO -   gage_height_m: 91.9%
+2026-01-25 22:09:59,987 - INFO - 
+2026-01-25 22:09:59,987 - INFO - Quality distribution:
+2026-01-25 22:10:00,247 - INFO -   Good: 1,952,530 (41.8%)
+2026-01-25 22:10:00,247 - INFO -   Fair: 1,377,607 (29.5%)
+2026-01-25 22:10:00,247 - INFO -   Unspecified: 731,492 (15.7%)
+2026-01-25 22:10:00,247 - INFO -   Poor: 539,604 (11.6%)
+2026-01-25 22:10:00,247 - INFO -   Excellent: 64,130 (1.4%)
+2026-01-25 22:10:00,247 - INFO -   Unknown: 5,155 (0.1%)
+2026-01-25 22:10:00,247 - INFO - 
+2026-01-25 22:10:00,247 - INFO - End time: 2026-01-25 22:10:00.247959
+2026-01-25 22:10:00,248 - INFO - Output saved to: <ROOT>/SWOT/data/List1_DFM/usgs_dfm_all_measurements.csv

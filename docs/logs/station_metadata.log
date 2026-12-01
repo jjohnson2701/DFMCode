@@ -1,0 +1,17 @@
+=== Loading NWIS site metadata (738 batch RDBs) ===
+  73,752 unique sites; alt_m: 43,028; da_km2: 41,654
+=== Loading ANA inventory ===
+  1,948 stations; Altitude: 1,336; AreaDrenagem: 1,941
+
+=== dfm_v1 ===
+  read: 5,000,160 rows, 29 cols, country counts: {'USA': np.int64(4735762), 'BRA': np.int64(264398)}
+  wrote dfm_v1: 5,000,160 rows, 27 cols
+
+=== dfms_v1 ===
+  US: 715,449 rows, 37 cols; BR: 99,720 rows, 43 cols
+  wrote dfms_v1: 815,169 rows, 41 cols
+
+=== dfms_v1_station_matches ===
+  wrote dfms_v1_station_matches: 4,635 rows, 19 cols
+
+Done. Outputs in: <ROOT>/SWOT/data/List1_DFM/Apr17Export

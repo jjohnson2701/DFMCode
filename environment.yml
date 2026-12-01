@@ -1,0 +1,23 @@
+# Environment the pipeline was run in (conda env "swot_environment", Python 3.10.16).
+# Versions are the ones installed on the build host; newer minor versions are expected to work.
+name: dfm-v1
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pandas=2.2
+  - numpy=2.2
+  - scipy=1.15
+  - geopandas=1.0
+  - pyogrio=0.10
+  - shapely=2.1
+  - pyarrow=20
+  - pyproj=3.7
+  - requests=2.32
+  - pytz
+  - matplotlib=3.10
+  - plotly=6.1
+  - python-kaleido=0.2
+  - contextily=1.6
+  - openpyxl
+  - pytest

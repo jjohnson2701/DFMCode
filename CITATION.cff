@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the dataset and the Data Descriptor."
+title: "DFMCode: code for the Discharge Field Measurements (DFM.v1) and SWORD-linked subset (DFMS.v1)"
+type: software
+authors:
+  - family-names: Johnson
+    given-names: Joel
+    orcid: "https://orcid.org/0000-0001-6481-7771"
+license: MIT
+repository-code: "https://github.com/jjohnson2701/DFMCode"
+references:
+  - type: dataset
+    title: "Discharge Field Measurements and SWORD linked subset"
+    doi: 10.5281/zenodo.21656490
+    year: 2026
+    authors:
+      - family-names: Johnson
+        given-names: Joel
+      - family-names: Harlan
+        given-names: Merritt
+      - family-names: Minear
+        given-names: Justin Toby
+      - family-names: Moreira
+        given-names: Daniel Medeiros

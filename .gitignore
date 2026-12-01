@@ -1,0 +1,16 @@
+# data never enters the repository (see dfm_paths.py for where it lives)
+data/
+figures/
+*.parquet
+*.csv
+*.csv.gz
+*.rdb
+*.gpkg
+*.log
+__pycache__/
+.pytest_cache/
+!docs/data_dictionary.csv
+!viewer/examples/*.csv
+!docs/logs/*.log
+!docs/dfms_v1_pairs_under_revision.csv
+tables/

@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>DFM-SWORD pairing review</title>
+<script src="config.js"></script>
+<!-- Leaflet draws the interactive map (manifest entries with a "ctx" block). Entries without it show their image. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<style>
+  :root {
+    --bg: #1a1a1a; --fg: #eee; --accent: #1f6feb; --pair: #2ca02c;
+    --excl: #d62728; --skip: #888; --panel: #222; --border: #333;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
+               font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 1.2em; padding: .6em 1em;
+           background: var(--panel); border-bottom: 1px solid var(--border); }
+  header h1 { margin: 0; font-size: 1.05em; font-weight: 500; }
+  header .progress { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; color: #aaa; }
+  header .totals { font-size: .85em; color: #aaa; }
+  header .totals span.p { color: var(--pair); }
+  header .totals span.e { color: var(--excl); }
+  header .totals span.s { color: var(--skip); }
+  header .right { margin-left: auto; display: flex; gap: .5em; align-items: center; }
+  header button, header .jumpbox, header .filterbox, header .totals { white-space: nowrap; }
+  header { flex-wrap: wrap; row-gap: .5em; }
+  button { background: #2a2a2a; color: var(--fg); border: 1px solid var(--border);
+           padding: .4em 1em; font-size: .9em; border-radius: 4px; cursor: pointer; }
+  button:hover { background: #333; }
+  button.pair { border-color: var(--pair); color: var(--pair); }
+  button.excl { border-color: var(--excl); color: var(--excl); }
+  button.skip { border-color: var(--skip); color: var(--skip); }
+  main { flex: 1; display: grid; grid-template-columns: 1fr 360px; min-height: 0; }
+  #img-wrap { display: flex; align-items: center; justify-content: center;
+              overflow: hidden; background: #111; }
+  #img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  #img-wrap { position: relative; }
+  #map { position: absolute; inset: 0; background: #111; }
+  #map-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #bbb; padding: 2em; text-align: center; }
+  .legend { background: rgba(20,20,20,.82); color: #eee; padding: .5em .7em; border-radius: 4px; font-size: 12px; line-height: 1.6; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1px solid #000; margin-right: .5em; vertical-align: -1px; }
+  .legend i.line { border: 0; border-radius: 0; height: 3px; width: 16px; vertical-align: 3px; }
+  .leaflet-tooltip.dist { background: rgba(20,20,20,.85); color: #fff; border: 0; box-shadow: none; font-weight: 600; }
+  .leaflet-tooltip.dist::before { display: none; }
+  aside { padding: .8em; overflow-y: auto; background: var(--panel);
+          border-left: 1px solid var(--border); display: flex; flex-direction: column; gap: .7em; }
+  aside h2 { margin: 0; font-size: 1em; }
+  .badge { padding: .1em .55em; border-radius: 3px; font-size: .78em; font-weight: 600; }
+  .badge.pair { background: var(--pair); color: #fff; }
+  .badge.exclude { background: var(--excl); color: #fff; }
+  .badge.skip { background: var(--skip); color: #fff; }
+  .meta { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+          gap: .12em .6em; font-family: ui-monospace, Menlo, Consolas, monospace;
+          font-size: .78em; }
+  .meta .section { grid-column: 1 / -1; margin-top: .55em; padding: .15em .3em;
+                   background: #2b3a55; color: #9cc1ff; font-weight: 600; border-radius: 3px; }
+  .meta .k { color: #999; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .meta .v { color: var(--fg); overflow-wrap: anywhere; }
+  #station-name { font-size: .92em; color: #ccc; line-height: 1.35; }
+  .meta .v.warn { color: #f0a832; font-weight: 600; }
+  .meta .v.bad  { color: #ff5f57; font-weight: 600; }
+  .meta .v.good { color: #4cd964; font-weight: 600; }
+  textarea { width: 100%; min-height: 60px; background: #1c1c1c; color: var(--fg);
+             border: 1px solid var(--border); border-radius: 4px; padding: .45em;
+             font-size: .85em; resize: vertical; }
+  .actions { display: flex; gap: .5em; }
+  .actions button { flex: 1; }
+  .help { font-size: .75em; color: #888; line-height: 1.5; }
+  kbd { background: #2a2a2a; border: 1px solid #444; border-radius: 3px;
+        padding: 0 .35em; font-size: .92em; }
+  select { background: #2a2a2a; color: var(--fg); border: 1px solid var(--border);
+           padding: .35em .5em; font-size: .85em; border-radius: 4px; cursor: pointer; }
+  header .filterbox { display: flex; align-items: center; gap: .4em; font-size: .82em; color: #aaa; }
+  a.maplink { display: inline-flex; align-items: center; gap: .5em; align-self: flex-start;
+              background: #2a2a2a; color: #8ab4f8; border: 1px solid var(--border);
+              padding: .4em .8em; font-size: .85em; border-radius: 4px;
+              text-decoration: none; }
+  a.maplink:hover { background: #333; }
+  a.maplink.disabled { color: #666; pointer-events: none; opacity: .5; }
+  a.menu-btn { background: #2a2a2a; color: var(--fg); border: 1px solid var(--border);
+               padding: .4em .9em; font-size: .9em; border-radius: 4px;
+               text-decoration: none; }
+  a.menu-btn:hover { background: #333; border-color: var(--accent); }
+  header .jumpbox { display: flex; align-items: center; gap: .35em; font-size: .82em; color: #aaa; }
+  header .jumpbox input { width: 5.5em; background: #2a2a2a; color: var(--fg);
+                          border: 1px solid var(--border); border-radius: 4px;
+                          padding: .3em .45em; font-size: .85em;
+                          font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .sword { display: flex; flex-direction: column; gap: .4em;
+           border: 1px solid var(--border); border-radius: 5px; padding: .55em .6em;
+           background: #1f1f1f; }
+  .sword .row { display: flex; align-items: center; gap: .5em; }
+  .sword button.flag { flex: 0 0 auto; border-color: #f0a832; color: #f0a832; }
+  .sword button.flag.on { background: #f0a832; color: #1a1a1a; font-weight: 600; }
+  .sword label { font-size: .78em; color: #999; white-space: nowrap; }
+  .sword input.node { flex: 1; min-width: 0; background: #1c1c1c; color: var(--fg);
+                      border: 1px solid var(--border); border-radius: 4px;
+                      padding: .4em .5em; font-size: .85em;
+                      font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .sword input.node.set { border-color: var(--accent); color: #9cc1ff; }
+  .sword .hint { font-size: .72em; color: #777; line-height: 1.4; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button.primary:hover { background: #388bfd; }
+  .savechip { font-size: .8em; padding: .3em .7em; border-radius: 12px; white-space: nowrap; cursor: help;
+              border: 1px solid var(--border); color: #aaa; }
+  .savechip.ok { color: #4cd964; border-color: #2f6b3a; }
+  .savechip.warn { color: #1a1a1a; background: #f0a832; border-color: #f0a832; font-weight: 600; }
+  .banner { display: flex; align-items: flex-start; gap: 1em; padding: .7em 1em; background: #3a2f12;
+            border-bottom: 1px solid #f0a832; color: #f5e3b8; font-size: .88em; line-height: 1.5; }
+  .banner[hidden] { display: none; }
+  .banner button { flex: 0 0 auto; }
+  .maps { display: flex; flex-direction: column; gap: .35em; }
+  .maps a.maplink { align-self: stretch; justify-content: center; font-size: .95em; padding: .55em .8em;
+                    border-color: #3c5a8a; }
+  .maps .hint { font-size: .72em; color: #888; line-height: 1.45; }
+</style>
+</head>
+<body>
+<header>
+  <a class="menu-btn" href="index.html" title="Back to group menu">☰ Menu</a>
+  <h1 id="page-title">DFM-SWORD pairing review</h1>
+  <div class="progress" id="progress">–</div>
+  <div class="totals"><span class="p" id="t-pair">0 pair</span> ·
+    <span class="e" id="t-excl">0 exclude</span> ·
+    <span class="s" id="t-skip">0 skip</span></div>
+  <div class="filterbox">
+    <label for="filter">view</label>
+    <select id="filter">
+      <option value="all">all</option>
+      <option value="unreviewed">unreviewed</option>
+      <option value="pair">pair</option>
+      <option value="exclude">exclude</option>
+      <option value="skip">skip</option>
+    </select>
+  </div>
+  <div class="jumpbox">
+    <label for="jump">go to #</label>
+    <input type="number" id="jump" min="1" placeholder="e.g. 1000" />
+  </div>
+  <div class="right">
+    <button id="btn-prev">← Prev</button>
+    <button id="btn-next">Next →</button>
+    <span class="savechip" id="save-status">nothing to export yet</span>
+    <button class="primary" id="btn-export" title="Save decisions to a CSV in Downloads">⬇ Export CSV</button>
+    <button id="btn-copy" title="Copy the CSV to the clipboard. This does not count as an export.">Copy CSV</button>
+    <button id="btn-import" title="Load decisions from an exported CSV">Import CSV</button>
+    <input type="file" id="file-import" accept=".csv" style="display:none" />
+    <button id="btn-clear" title="Delete all decisions in this browser. Asks first.">Clear</button>
+  </div>
+</header>
+<div class="banner" id="banner" hidden>
+  <div><strong>Decisions are stored only in this browser.</strong> Click <strong>⬇ Export CSV</strong> often.
+    To continue elsewhere, use <strong>Import CSV</strong>.</div>
+  <button id="banner-close">Got it</button>
+</div>
+<main>
+  <div id="img-wrap"><img id="img" src="" alt="loading…" /><div id="map" hidden></div><div id="map-msg" hidden></div></div>
+  <aside>
+    <h2 id="title">Loading manifest…</h2>
+    <div id="station-name"></div>
+    <div class="maps">
+      <a id="maps-link" class="maplink disabled" target="_blank" rel="noopener">Open gauge in Google Maps ↗</a>
+      <div class="hint">Switch to satellite under <em>Layers</em> to check that the gauge sits on its river.</div>
+    </div>
+    <div class="sword">
+      <div class="row">
+        <button class="flag" id="btn-sword" title="Flag the SWORD data or match as wrong">⚠ Flag SWORD (w)</button>
+        <label for="node-override">use node</label>
+        <input class="node" id="node-override" placeholder="+3 / -2 / node ID" />
+      </div>
+      <div class="hint">On the map: click a node to choose it (click it again to undo). Or type <code>+3</code> for 3 nodes upstream, <code>-2</code> for 2 downstream, or a node ID.</div>
+    </div>
+    <div class="meta" id="meta"></div>
+    <textarea id="notes" placeholder="Notes (optional)"></textarea>
+    <div class="actions">
+      <button class="pair" id="btn-pair">✓ Pair (y)</button>
+      <button class="excl" id="btn-excl">✗ Exclude (n)</button>
+      <button class="skip" id="btn-skip">? Skip (s)</button>
+    </div>
+    <div class="help">
+      <strong>Keyboard</strong><br/>
+      <kbd>y</kbd> pair · <kbd>n</kbd> exclude · <kbd>s</kbd> skip · <kbd>w</kbd> flag SWORD<br/>
+      <kbd>←</kbd> previous · <kbd>→</kbd> / <kbd>space</kbd> next<br/>
+      <kbd>j</kbd> next · <kbd>k</kbd> previous · <kbd>g</kbd> Google Maps · <kbd>b</kbd> next basemap<br/>
+      <kbd>+</kbd> zoom in · <kbd>-</kbd> zoom out · <kbd>0</kbd> back to the first view
+    </div>
+  </aside>
+</main>
+
+<script>
+// Choose manifest by URL query: ?manifest=01_matched/manifest.json
+const _params = new URLSearchParams(window.location.search);
+const MANIFEST_PATH = _params.get("manifest") || "manifest.json";
+// Bundle settings (config.js, written by dfm_bundle.py): project name keys the browser storage, title labels the page.
+const CFG = window.__DFM__ || {};
+const PROJECT = _params.get("project") || CFG.project || "dfm_pairing";
+const TITLE = _params.get("title") || CFG.title || "DFM-SWORD pairing review";
+// Prior decisions to seed from (a prior-decisions CSV). Path is
+// relative to review.html, not the manifest dir; override with ?overrides=...
+const OVERRIDES_PATH = _params.get("overrides") || CFG.overrides || "overrides.csv";
+// One shared decision pool across all group manifests of a project. uids are global
+// (country + site_no), so a decision made in any group is visible everywhere.
+const STATE_KEY = PROJECT + "::global";
+
+let manifest = [];
+let idx = 0;
+let state = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
+let currentFilter = "all";
+
+// One-time migration: fold any legacy per-manifest states into the global pool
+// so in-progress reviews from before the switch aren't lost. Legacy keys are
+// left in place (read-only) as a backstop.
+(function migrateLegacyState() {
+  let changed = false;
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k || k === STATE_KEY || !k.startsWith(PROJECT + "::")) continue;
+    try {
+      const old = JSON.parse(localStorage.getItem(k) || "{}");
+      for (const [uid, v] of Object.entries(old)) {
+        if (!state[uid] || (!state[uid].decision && v.decision)) { state[uid] = v; changed = true; }
+      }
+    } catch (e) { /* skip unparseable legacy key */ }
+  }
+  if (changed) localStorage.setItem(STATE_KEY, JSON.stringify(state));
+})();
+
+// Stations are keyed by country_site_no: site_no alone collides across USGS/ANA.
+function uidOf(e) { return e.uid || (e.country + "_" + e.site_no); }
+
+function persist() { localStorage.setItem(STATE_KEY, JSON.stringify(state)); renderSaveStatus(); }
+
+// Export tracking: what each decision looked like when it was last exported (or loaded from a CSV), so the page can
+// say how many decisions exist only in this browser.
+const EXPORT_KEY = PROJECT + "::exported";
+const BANNER_KEY = PROJECT + "::banner_dismissed";
+let exported = JSON.parse(localStorage.getItem(EXPORT_KEY) || '{"ts": null, "sigs": {}}');
+function hasContent(v) { return !!(v.decision || v.notes || v.sword_flag || v.node_override); }
+function sigOf(v) { return [v.decision || "", v.sword_flag ? 1 : 0, v.node_override || "", v.notes || ""].join("\u0001"); }
+function markExported(uids, ts) {
+  for (const u of uids) if (state[u]) exported.sigs[u] = sigOf(state[u]);
+  if (ts) exported.ts = ts;
+  localStorage.setItem(EXPORT_KEY, JSON.stringify(exported));
+}
+function unexportedCount() {
+  let n = 0;
+  for (const [u, v] of Object.entries(state)) if (hasContent(v) && exported.sigs[u] !== sigOf(v)) n++;
+  return n;
+}
+function renderSaveStatus() {
+  const chip = document.getElementById("save-status");
+  if (!chip) return;
+  const n = unexportedCount();
+  const total = Object.values(state).filter(hasContent).length;
+  chip.className = "savechip";
+  if (n) {
+    chip.classList.add("warn");
+    chip.textContent = `⚠ ${n} not exported`;
+    chip.title = `${n} decision(s) are saved only in this browser. Click "Export CSV" to save them to a file.`;
+  } else if (total) {
+    chip.classList.add("ok");
+    const t = exported.ts ? new Date(exported.ts).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}) : "";
+    chip.textContent = t ? `✓ all ${total} exported ${t}` : `✓ all ${total} in a CSV`;
+    chip.title = "Every decision is in an exported or imported CSV.";
+  } else {
+    chip.textContent = "nothing to export yet";
+    chip.title = "Export a CSV when you finish.";
+  }
+}
+
+function decisionOf(e) { return (state[uidOf(e)] || {}).decision || ""; }
+
+function matchesFilter(e) {
+  if (currentFilter === "all") return true;
+  if (currentFilter === "unreviewed") return !decisionOf(e);
+  return decisionOf(e) === currentFilter;
+}
+
+// Manifest indices matching the active filter, in manifest order.
+function visibleIndices() {
+  const out = [];
+  for (let i = 0; i < manifest.length; i++) if (matchesFilter(manifest[i])) out.push(i);
+  return out;
+}
+
+// Next manifest index after/before `from` (exclusive) that matches the filter,
+// or -1 if none. dir = +1 / -1.
+function nextVisibleFrom(from, dir) {
+  for (let i = from + dir; i >= 0 && i < manifest.length; i += dir)
+    if (matchesFilter(manifest[i])) return i;
+  return -1;
+}
+
+function classifyValue(k, v) {
+  if (k === "match_dist_m"     && Number(v) > 1000) return "warn";
+  if (k === "exceedance_m"     && Number(v) > 0)    return "warn";
+  if (k === "da_ratio_sym"     && Number(v) > 0.30) return "warn";
+  if (/lakeflag$/.test(k)      && v != "0")         return "warn";
+  if (/main_side$/.test(k)     && v != "0")         return "warn";
+  if (/n_chan_max$/.test(k)    && Number(v) > 1)    return "warn";
+  if (/obstr_type$/.test(k)    && v != "0")         return "warn";
+  if (/grod_id$/.test(k)       && v != "0")         return "warn";
+  if (/hfalls_id$/.test(k)     && v != "0")         return "warn";
+  if (k === "sword_node_manual_add" && v != "0")    return "warn";
+  if (k === "sword_node_sinuosity" && Number(v) > 1.5) return "warn";
+  if (k === "filter_path" && /cleanup/.test(v))      return "bad";
+  if (k === "filter_path" && /manual_add/.test(v))   return "good";
+  if (k === "filter_path" && /manual_exclude/.test(v)) return "bad";
+  if (k === "manual_review_flag" && v)               return "warn";
+  if (k === "matched"     && v === false)            return "bad";
+  if (k === "matched"     && v === true)             return "good";
+  if (k === "basemap_cloud_frac" && Number(v) > 0.15) return "warn";
+  return "";
+}
+
+function sectionsFor(e) {
+  return [
+    { title: "Station (" + (e.agency || e.country) + ")", fields: [
+      "site_no","country","agency","station_name","station_river_name",
+      "station_lat","station_long","station_da_km2"
+    ]},
+    { title: "Match outcome", fields: [
+      "match_dist_m","threshold_m","exceedance_m",
+      "filter_path","matched","manual_review_flag","da_ratio_sym","category"
+    ]},
+    { title: "SWORD node (matched)", fields: [
+      "sword_node_id","sword_node_river_name",
+      "sword_node_width_m","sword_node_max_width_m","sword_node_width_var",
+      "sword_node_facc_km2","sword_node_wse_m","sword_node_node_len_m",
+      "sword_node_sinuosity","sword_node_meand_len_m",
+      "sword_node_main_side","sword_node_n_chan_max","sword_node_n_chan_mod",
+      "sword_node_trib_flag","sword_node_lakeflag","sword_node_type",
+      "sword_node_obstr_type","sword_node_grod_id","sword_node_hfalls_id",
+      "sword_node_dist_out_km","sword_node_manual_add"
+    ]},
+    { title: "SWORD reach (enclosing)", fields: [
+      "sword_reach_id","sword_reach_river_name",
+      "sword_reach_upstream_rivers","sword_reach_downstream_rivers",
+      "sword_reach_width_m","sword_reach_max_width_m","sword_reach_facc_km2",
+      "sword_reach_wse_m","sword_reach_slope","sword_reach_len_m",
+      "sword_reach_dist_out_km",
+      "sword_reach_main_side","sword_reach_n_chan_max","sword_reach_n_chan_mod",
+      "sword_reach_trib_flag","sword_reach_lakeflag","sword_reach_type",
+      "sword_reach_obstr_type","sword_reach_grod_id"
+    ]},
+    { title: "SWOT", fields: ["swot_obs","swot_orbit"] },
+    { title: "Imagery", fields: ["basemap","basemap_cloud_frac","basemap_license","basemap_attribution"] },
+  ];
+}
+
+function fmtVal(k, v) {
+  if (v === true) return "true";
+  if (v === false) return "false";
+  if (typeof v !== "number") return String(v);
+  if (k === "station_lat" || k === "station_long") return v.toFixed(4);
+  if (Number.isInteger(v)) return String(v);
+  if (Math.abs(v) >= 100) return v.toFixed(0);
+  if (Math.abs(v) >= 1)   return v.toFixed(2);
+  return v.toFixed(4);
+}
+
+// Fields not in a named section (user columns from the pairs CSV) go to "Other".
+const HIDDEN = new Set(["image", "uid", "ctx"]);
+function withOther(entry) {
+  const secs = sectionsFor(entry);
+  const shown = new Set(secs.flatMap(s => s.fields));
+  const other = Object.keys(entry).filter(k => !shown.has(k) && !HIDDEN.has(k));
+  if (other.length) secs.push({ title: "Other", fields: other });
+  return secs;
+}
+
+// Fields that are shown even when empty, with the text to show: an empty drainage area is a fact the reviewer needs.
+const ALWAYS_SHOWN = { station_da_km2: "not reported by the agency", da_ratio_sym: "no check (no station drainage area)" };
+
+function renderMeta(entry) {
+  const meta = document.getElementById("meta");
+  meta.innerHTML = "";
+  for (const section of withOther(entry)) {
+    const present = section.fields.filter(k =>
+      (entry[k] !== undefined && entry[k] !== null && entry[k] !== "") || ALWAYS_SHOWN[k]);
+    if (present.length === 0) continue;
+    const h = document.createElement("div"); h.className = "section";
+    h.textContent = section.title;
+    meta.appendChild(h);
+    for (const k of present) {
+      const kEl = document.createElement("div"); kEl.className = "k"; kEl.textContent = k;
+      const vEl = document.createElement("div");
+      const missing = entry[k] === undefined || entry[k] === null || entry[k] === "";
+      vEl.className = "v " + (missing ? "warn" : classifyValue(k, entry[k]));
+      vEl.textContent = missing ? ALWAYS_SHOWN[k] : fmtVal(k, entry[k]);
+      meta.appendChild(kEl); meta.appendChild(vEl);
+    }
+  }
+}
+
+
+// ── interactive map ──────────────────────────────────────────────────────────────────────────────────────────────
+// Used when a manifest entry has a "ctx" block (written by `dfm_images.py --map`): SWORD nodes and reach lines near the
+// gauge, drawn over a live basemap. The basemap needs an internet connection; decisions do not.
+// Each basemap: [tile URL, deepest zoom the source has, attribution, covers the United States only].
+const BASEMAPS = {
+  "USGS imagery (US)": ["https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}", 16, "USGS The National Map: Orthoimagery", true],
+  "USGS imagery + names (US)": ["https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}", 16, "USGS The National Map", true],
+  "Sentinel-2 cloudless 2023": ["https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2023_3857/default/g/{z}/{y}/{x}.jpg", 14, "Sentinel-2 cloudless 2023 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2023), CC BY-NC-SA 4.0", false],
+  "Sentinel-2 cloudless 2016": ["https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg", 14, "Sentinel-2 cloudless 2016 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), CC BY 4.0", false],
+  "USGS topographic map (US)": ["https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}", 16, "USGS The National Map", true],
+  "OpenStreetMap": ["https://tile.openstreetmap.org/{z}/{x}/{y}.png", 19, "&copy; OpenStreetMap contributors", false],
+};
+// OpenStreetMap refuses tile requests from a page opened as a local file (it needs a referring web page), so it is offered
+// only when the viewer is served over http(s).
+if (location.protocol === "file:") delete BASEMAPS["OpenStreetMap"];
+const BASEMAP_KEY = "dfm_viewer::basemap";
+let map = null, overlay = null, baseLayers = {}, currentBase = null, userBase = null;
+try { userBase = localStorage.getItem(BASEMAP_KEY); } catch (e) { /* storage blocked */ }
+
+function inUS(e) { return e.country === "USA" || (e.station_lat > 18 && e.station_long < -64 && e.station_long > -180 && e.agency === "USGS"); }
+function distM(lat1, lon1, lat2, lon2) {
+  const r = Math.PI / 180, a = Math.sin((lat2 - lat1) * r / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin((lon2 - lon1) * r / 2) ** 2;
+  return 2 * 6371000 * Math.asin(Math.sqrt(a));
+}
+function setBase(name) {
+  if (!baseLayers[name] || name === currentBase) return;
+  if (currentBase) map.removeLayer(baseLayers[currentBase]);
+  baseLayers[name].addTo(map); currentBase = name;
+}
+function initMap() {
+  map = L.map("map", {keyboard: false, zoomSnap: 0.5});
+  for (const [name, [url, native, attr]] of Object.entries(BASEMAPS))
+    baseLayers[name] = L.tileLayer(url, {maxNativeZoom: native, maxZoom: 19, attribution: attr});
+  L.control.layers(baseLayers, null, {collapsed: false}).addTo(map);
+  L.control.scale({imperial: false}).addTo(map);
+  map.on("baselayerchange", ev => { currentBase = ev.name; userBase = ev.name; try { localStorage.setItem(BASEMAP_KEY, ev.name); } catch (e) {} });
+  overlay = L.layerGroup().addTo(map);
+  const lg = L.control({position: "bottomleft"});
+  lg.onAdd = () => { const d = L.DomUtil.create("div", "legend"); d.innerHTML =
+    '<i style="background:#ffe600"></i>gauge<br><i style="background:#ff3df5"></i>paired SWORD node<br>' +
+    '<i style="background:#fff"></i>other SWORD nodes<br><i style="background:#ffa500"></i>node on a lake or canal<br>' +
+    '<i style="background:#00e676"></i>node you chose<br><i class="line" style="background:#5ec8ff"></i>SWORD centreline<br>' +
+    '<i class="line" style="background:#ff3df5"></i>distance limit around the paired node'; return d; };
+  lg.addTo(map);
+}
+function cycleBase() {
+  if (!map) return;
+  const e = manifest[idx], names = Object.keys(BASEMAPS).filter(n => !BASEMAPS[n][3] || inUS(e));
+  setBase(names[(names.indexOf(currentBase) + 1) % names.length]);
+}
+// Draw the gauge, the nearby SWORD nodes and reach lines; keepView leaves the zoom alone (used after a node click).
+function drawStation(e, keepView) {
+  const wrapMap = document.getElementById("map"), msg = document.getElementById("map-msg"), img = document.getElementById("img");
+  if (!e || !e.ctx) { wrapMap.hidden = true; msg.hidden = true; img.hidden = false; return false; }
+  img.hidden = true;
+  if (typeof L === "undefined") { wrapMap.hidden = true; msg.hidden = false;
+    msg.textContent = "The map library did not load. The interactive map needs an internet connection."; return true; }
+  wrapMap.hidden = false; msg.hidden = true;
+  if (!map) initMap();
+  map.invalidateSize();
+  const want = (userBase && BASEMAPS[userBase] && (!BASEMAPS[userBase][3] || inUS(e))) ? userBase
+             : (inUS(e) ? "USGS imagery (US)" : "Sentinel-2 cloudless 2023");
+  setBase(want);
+  overlay.clearLayers();
+  const st = [e.station_lat, e.station_long], chosen = ((state[uidOf(e)] || {}).node_override || "").trim();
+  for (const [rid, pts] of e.ctx.reaches) {
+    const own = rid === String(e.sword_reach_id);
+    L.polyline(pts, {color: own ? "#00d0ff" : "#5ec8ff", weight: own ? 4 : 2, opacity: .9, interactive: false}).addTo(overlay);
+  }
+  let paired = null;
+  for (const [lat, lon, nid, rid, w, lake] of e.ctx.nodes) {
+    const isPair = nid === String(e.sword_node_id), isChosen = nid === chosen;
+    if (isPair) paired = [lat, lon];
+    const m = L.circleMarker([lat, lon], {radius: isPair || isChosen ? 7 : 4, color: "#000", weight: 1, fillOpacity: 1,
+      fillColor: isChosen ? "#00e676" : isPair ? "#ff3df5" : (lake === 1 || lake === 2) ? "#ffa500" : "#fff"});
+    m.bindTooltip(`node ${nid}<br>reach ${rid}<br>width ${w === null ? "none" : w + " m"}` +
+                  `<br>${Math.round(distM(st[0], st[1], lat, lon))} m from the gauge` + (lake ? `<br>lakeflag ${lake}` : ""));
+    m.on("click", () => chooseNode(nid));
+    m.addTo(overlay);
+  }
+  if (paired) {
+    if (e.threshold_m) L.circle(paired, {radius: e.threshold_m, color: "#ff3df5", weight: 1.5, dashArray: "6 6", fill: false, interactive: false}).addTo(overlay);
+    L.polyline([st, paired], {color: "#fff", weight: 1.5, dashArray: "4 4", interactive: false}).addTo(overlay)
+      .bindTooltip(`${Math.round(e.match_dist_m)} m`, {permanent: true, direction: "center", className: "dist"});
+  }
+  L.circleMarker(st, {radius: 8, color: "#000", weight: 2, fillColor: "#ffe600", fillOpacity: 1})
+    .bindTooltip(`${e.agency || ""} ${e.site_no}<br>${e.station_name || ""}`).addTo(overlay);
+  if (!keepView) {
+    if (paired) map.fitBounds(L.latLngBounds([st, paired]).pad(0.6), {maxZoom: 16});
+    else map.setView(st, 14);
+  }
+  return true;
+}
+// A click on a node writes its ID into the "use node" box; a second click on the same node clears it.
+function chooseNode(nid) {
+  const e = manifest[idx]; if (!e) return;
+  const uid = uidOf(e), prev = state[uid] || {};
+  const node_override = (prev.node_override || "").trim() === nid ? "" : nid;
+  state[uid] = {...prev, node_override, uid, country: e.country, site_no: e.site_no};
+  persist(); syncSwordUI(uid); drawStation(e, true);
+}
+
+function badgeFor(decision) {
+  if (!decision) return "";
+  return ` <span class="badge ${decision}">${decision}</span>`;
+}
+
+function renderCurrent() {
+  if (manifest.length === 0) return;
+  if (!matchesFilter(manifest[idx]) && visibleIndices().length === 0) {
+    document.getElementById("img").removeAttribute("src");
+    document.getElementById("title").innerHTML =
+      `No stations match view: <em>${currentFilter}</em>`;
+    document.getElementById("meta").innerHTML = "";
+    setMapsLink({});
+    syncSwordUI(null);
+    renderHeader();
+    return;
+  }
+  const e = manifest[idx];
+  const uid = uidOf(e);
+  const dec = (state[uid] || {}).decision;
+  if (!drawStation(e)) {
+    document.getElementById("img").src = e.image;
+    document.getElementById("img").alt = uid;
+  }
+  document.getElementById("title").innerHTML =
+    `[${idx+1}] ${e.agency || e.country} ${e.site_no}` + badgeFor(dec);
+  document.getElementById("station-name").textContent = e.station_name || "";
+  document.getElementById("notes").value = (state[uid] || {}).notes || "";
+  setMapsLink(e);
+  syncSwordUI(uid);
+  renderMeta(e);
+  renderHeader();
+}
+
+// Reflect the per-station SWORD flag + node override into their controls.
+function syncSwordUI(uid) {
+  const s = uid ? (state[uid] || {}) : {};
+  const btn = document.getElementById("btn-sword");
+  btn.classList.toggle("on", !!s.sword_flag);
+  const inp = document.getElementById("node-override");
+  inp.value = s.node_override || "";
+  inp.classList.toggle("set", !!(s.node_override && s.node_override.trim()));
+}
+
+function toggleSwordFlag() {
+  const e = manifest[idx];
+  if (!e || !matchesFilter(e)) return;
+  const uid = uidOf(e);
+  const prev = state[uid] || {};
+  state[uid] = {...prev, sword_flag: !prev.sword_flag,
+                uid, country: e.country, site_no: e.site_no};
+  persist();
+  syncSwordUI(uid);
+}
+
+function jumpTo(n) {
+  if (!manifest.length) return;
+  let t = Math.round(Number(n));
+  if (!Number.isFinite(t)) return;
+  // Absolute manifest position (1-based), independent of the active filter.
+  idx = Math.max(0, Math.min(manifest.length - 1, t - 1));
+  renderCurrent();
+}
+
+function setMapsLink(e) {
+  const link = document.getElementById("maps-link");
+  const lat = e.station_lat, lon = e.station_long;
+  if (typeof lat === "number" && typeof lon === "number") {
+    link.href = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+    link.classList.remove("disabled");
+    link.textContent = "Open gauge in Google Maps ↗";
+    link.title = `${lat.toFixed(5)}, ${lon.toFixed(5)} (opens in a new tab)`;
+  } else {
+    link.removeAttribute("href");
+    link.classList.add("disabled");
+    link.textContent = "Google Maps: no coordinates for this gauge";
+  }
+}
+
+function renderHeader() {
+  const total = manifest.length;
+  const reviewed = manifest.filter(e => decisionOf(e)).length;
+  let pos;
+  if (currentFilter === "all") {
+    pos = `${idx+1} / ${total}`;
+  } else {
+    const vis = visibleIndices();
+    const vpos = vis.indexOf(idx);
+    pos = `${vis.length ? vpos + 1 : 0} / ${vis.length} ${currentFilter} · ${idx+1}/${total}`;
+  }
+  document.getElementById("progress").textContent =
+    `${pos}  · reviewed ${reviewed}/${total} (${total ? Math.round(100*reviewed/total) : 0}%)`;
+  const counts = {pair:0, exclude:0, skip:0};
+  for (const e of manifest) { const d = decisionOf(e); if (counts[d] !== undefined) counts[d]++; }
+  document.getElementById("t-pair").textContent = `${counts.pair} pair`;
+  document.getElementById("t-excl").textContent = `${counts.exclude} exclude`;
+  document.getElementById("t-skip").textContent = `${counts.skip} skip`;
+}
+
+function setDecision(decision, advance=true) {
+  const e = manifest[idx];
+  if (!e) return;
+  const uid = uidOf(e);
+  const prev = state[uid] || {};
+  state[uid] = {...prev, decision, notes: document.getElementById("notes").value,
+                node_override: document.getElementById("node-override").value.trim(),
+                uid, country: e.country, site_no: e.site_no,
+                ts: new Date().toISOString()};
+  persist();
+  // Advance to the next item still in the active view. Marking under the
+  // "unreviewed" filter removes the current item, so step from idx in manifest
+  // order; fall back to staying put when nothing remains.
+  if (advance) {
+    const nxt = nextVisibleFrom(idx, +1);
+    if (nxt !== -1) idx = nxt;
+  }
+  renderCurrent();
+}
+
+function go(delta) {
+  const e = manifest[idx];
+  if (e) {
+    const uid = uidOf(e);
+    const prev = state[uid] || {};
+    const notes = document.getElementById("notes").value;
+    const node_override = document.getElementById("node-override").value.trim();
+    if (notes !== (prev.notes || "") || node_override !== (prev.node_override || "")) {
+      state[uid] = {...prev, notes, node_override,
+                    uid, country: e.country, site_no: e.site_no};
+      persist();
+    }
+  }
+  const nxt = nextVisibleFrom(idx, delta < 0 ? -1 : +1);
+  if (nxt !== -1) idx = nxt;
+  renderCurrent();
+}
+
+function applyFilter(value) {
+  currentFilter = value;
+  // Keep the current item if it still matches; otherwise jump to the first
+  // visible one (or the nearest forward, then backward).
+  if (manifest.length && !matchesFilter(manifest[idx])) {
+    const vis = visibleIndices();
+    idx = vis.length ? vis[0] : idx;
+  }
+  renderCurrent();
+}
+
+function buildCSV() {
+  const rows = [["uid","country","site_no","decision","sword_flag","node_override","notes","timestamp"]];
+  for (const [uid, v] of Object.entries(state)) {
+    if (!v.decision && !v.notes && !v.sword_flag && !v.node_override) continue;
+    rows.push([uid, v.country || "", v.site_no || "", v.decision || "",
+               v.sword_flag ? "1" : "", (v.node_override || "").replace(/"/g, '""'),
+               (v.notes || "").replace(/"/g, '""'), v.ts || ""]);
+  }
+  return rows.map(r => r.map(c => `"${c}"`).join(",")).join("\n");
+}
+
+function exportCSV() {
+  const csv = buildCSV();
+  const blob = new Blob([csv], {type:"text/csv"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  const d = new Date(), z = n => String(n).padStart(2, "0");
+  a.download = `${PROJECT}_decisions_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.csv`;
+  a.click();
+  markExported(Object.keys(state), d.toISOString());
+  renderSaveStatus();
+  flashButton("btn-export", "✓ Saved to your Downloads folder");
+}
+
+async function copyCSV() {
+  const csv = buildCSV();
+  try {
+    await navigator.clipboard.writeText(csv);
+    flashButton("btn-copy", "Copied!");
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = csv; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); flashButton("btn-copy", "Copied!"); }
+    catch { flashButton("btn-copy", "Copy failed"); }
+    document.body.removeChild(ta);
+  }
+}
+
+function flashButton(id, text) {
+  const b = document.getElementById(id);
+  const orig = b.textContent;
+  b.textContent = text;
+  setTimeout(() => { b.textContent = orig; }, 1200);
+}
+
+function reset() {
+  const n = unexportedCount();
+  const warn = n ? `\n\n${n} unexported decision(s) will be lost. Cancel and export first.` : "";
+  if (!confirm("Delete all decisions for this review from this browser? This cannot be undone." + warn)) return;
+  state = {}; exported = {ts: null, sigs: {}}; localStorage.setItem(EXPORT_KEY, JSON.stringify(exported));
+  persist(); renderCurrent();
+}
+
+function parseCSV(text) {
+  const rows = [];
+  let cur = []; let field = ""; let inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQuotes) {
+      if (c === '"' && text[i+1] === '"') { field += '"'; i++; }
+      else if (c === '"') inQuotes = false;
+      else field += c;
+    } else {
+      if (c === '"') inQuotes = true;
+      else if (c === ",") { cur.push(field); field = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (field || cur.length) { cur.push(field); rows.push(cur); cur = []; field = ""; }
+        if (c === "\r" && text[i+1] === "\n") i++;
+      } else field += c;
+    }
+  }
+  if (field || cur.length) { cur.push(field); rows.push(cur); }
+  return rows;
+}
+
+// Apply decision rows into state. seedOnly => only fill uids not already
+// decided locally (used for auto-loading the overrides handoff so in-progress
+// local edits are never clobbered). Returns {imported, skipped}.
+function applyCSVRows(rows, {seedOnly = false} = {}) {
+  if (rows.length === 0) return {imported: 0, skipped: 0, error: "Empty CSV"};
+  const header = rows[0].map(c => c.toLowerCase());
+  const iUid  = header.indexOf("uid");
+  const iCty  = header.indexOf("country");
+  const iSite = header.indexOf("site_no");
+  const iDec  = header.indexOf("decision");
+  const iFlag = header.indexOf("sword_flag");
+  const iNode = header.indexOf("node_override");
+  const iNote = header.indexOf("notes");
+  const iTs   = header.indexOf("timestamp");
+  if ((iUid < 0 && (iCty < 0 || iSite < 0)) || iDec < 0) {
+    return {imported: 0, skipped: 0,
+            error: "CSV must have uid (or country+site_no) and decision columns"};
+  }
+  let imported = 0, skipped = 0;
+  const done = [];
+  for (let r = 1; r < rows.length; r++) {
+    const row = rows[r];
+    const uid = iUid >= 0 && row[iUid] ? row[iUid]
+              : (row[iCty] && row[iSite]) ? row[iCty] + "_" + row[iSite] : "";
+    if (!uid) continue;
+    const decision = row[iDec] || "";
+    const notes = iNote >= 0 ? (row[iNote] || "") : "";
+    const ts = iTs >= 0 ? (row[iTs] || "") : "";
+    const flagRaw = iFlag >= 0 ? (row[iFlag] || "").toLowerCase() : "";
+    const sword_flag = flagRaw === "1" || flagRaw === "true" || flagRaw === "yes";
+    const node_override = iNode >= 0 ? (row[iNode] || "").trim() : "";
+    if (decision === "" && notes === "" && !sword_flag && !node_override) { skipped++; continue; }
+    if (seedOnly && state[uid] && state[uid].decision) { skipped++; continue; }
+    const parts = uid.split("_");
+    state[uid] = {uid, country: parts[0] || "", site_no: parts.slice(1).join("_"),
+                  decision, sword_flag, node_override, notes, ts};
+    done.push(uid);
+    imported++;
+  }
+  markExported(done);           // these decisions already exist in a CSV file
+  if (imported) persist();
+  return {imported, skipped};
+}
+
+function importCSV(file) {
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const res = applyCSVRows(parseCSV(ev.target.result), {seedOnly: false});
+    if (res.error) { alert(res.error); return; }
+    idx = Math.max(0, manifest.findIndex(e => !decisionOf(e)));
+    if (idx === -1) idx = 0;
+    renderCurrent();
+    alert(`Imported ${res.imported} decisions (${res.skipped} blank/skipped rows).`);
+  };
+  reader.readAsText(file);
+}
+
+// Load a <script> by URL; resolves true on load, false on error. Used for the
+// portable/file:// build, where fetch() of local files is blocked by the
+// browser but <script src> is not.
+function injectScript(src) {
+  return new Promise((resolve) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = () => resolve(true);
+    s.onerror = () => { s.remove(); resolve(false); };
+    document.head.appendChild(s);
+  });
+}
+
+// Resolve the manifest array. Order: an already-defined global (single-page
+// embed) → fetch the JSON (server mode: JSON is the source of truth, never a
+// stale sidecar) → manifest.js sibling (file:// double-click, where fetch is
+// blocked). Lets one review.html work both ways.
+async function loadManifest() {
+  if (Array.isArray(window.__MANIFEST__)) return window.__MANIFEST__;
+  try {
+    const resp = await fetch(MANIFEST_PATH);
+    if (resp.ok) return await resp.json();
+  } catch (e) { /* file:// blocks fetch — fall back to the JS sidecar */ }
+  const jsPath = MANIFEST_PATH.replace(/manifest\.json$/i, "manifest.js");
+  if (jsPath !== MANIFEST_PATH && await injectScript(jsPath)
+      && Array.isArray(window.__MANIFEST__)) return window.__MANIFEST__;
+  throw new Error("could not load manifest from " + MANIFEST_PATH);
+}
+
+// Seed prior decisions from the overrides handoff without clobbering local
+// edits. Tries an embedded global, then overrides.js, then the CSV over fetch.
+// Best-effort: a missing handoff is fine (fresh review).
+async function seedOverrides() {
+  let text = null;
+  try {
+    const resp = await fetch(OVERRIDES_PATH);   // server mode: live CSV wins
+    if (resp.ok) text = await resp.text();
+  } catch (e) { /* file:// blocks fetch — fall back to embedded sidecar */ }
+  if (text === null) {
+    if (typeof window.__OVERRIDES_CSV__ === "string") {
+      text = window.__OVERRIDES_CSV__;
+    } else {
+      const jsPath = OVERRIDES_PATH.replace(/\.csv$/i, ".js");
+      if (jsPath !== OVERRIDES_PATH && await injectScript(jsPath)
+          && typeof window.__OVERRIDES_CSV__ === "string") {
+        text = window.__OVERRIDES_CSV__;
+      }
+    }
+  }
+  if (!text) return;
+  const res = applyCSVRows(parseCSV(text), {seedOnly: true});
+  if (res.imported) console.log(`Seeded ${res.imported} decisions from overrides`);
+}
+
+document.getElementById("btn-pair").onclick   = () => setDecision("pair");
+document.getElementById("btn-excl").onclick   = () => setDecision("exclude");
+document.getElementById("btn-skip").onclick   = () => setDecision("skip");
+document.getElementById("btn-prev").onclick   = () => go(-1);
+document.getElementById("btn-next").onclick   = () => go(+1);
+document.getElementById("btn-export").onclick = exportCSV;
+document.getElementById("btn-copy").onclick   = copyCSV;
+document.getElementById("btn-clear").onclick  = reset;
+document.getElementById("banner-close").onclick = () => {
+  document.getElementById("banner").hidden = true;
+  try { localStorage.setItem(BANNER_KEY, "1"); } catch (e) { /* storage blocked: banner just returns next time */ }
+};
+// Leaving the page (closing the tab) with decisions that are in no exported CSV: ask first. Going back to the group
+// menu is fine: decisions are shared across groups.
+let _toMenu = false;
+document.querySelector("a.menu-btn").addEventListener("click", () => { _toMenu = true; });
+window.addEventListener("beforeunload", (ev) => {
+  if (_toMenu || !unexportedCount()) return;
+  ev.preventDefault(); ev.returnValue = "";
+});
+document.getElementById("filter").onchange = (ev) => applyFilter(ev.target.value);
+document.getElementById("btn-sword").onclick = toggleSwordFlag;
+document.getElementById("node-override").oninput = (ev) => {
+  ev.target.classList.toggle("set", !!ev.target.value.trim());
+};
+document.getElementById("jump").addEventListener("keydown", (ev) => {
+  if (ev.key === "Enter") { jumpTo(ev.target.value); ev.target.blur(); }
+});
+document.getElementById("jump").addEventListener("change", (ev) => jumpTo(ev.target.value));
+document.getElementById("btn-import").onclick = () => document.getElementById("file-import").click();
+document.getElementById("file-import").onchange = (ev) => {
+  if (ev.target.files && ev.target.files[0]) importCSV(ev.target.files[0]);
+  ev.target.value = "";
+};
+
+document.addEventListener("keydown", (ev) => {
+  if (ev.target.tagName === "TEXTAREA" || ev.target.tagName === "INPUT") return;
+  switch (ev.key) {
+    case "y": case "Y": setDecision("pair"); break;
+    case "n": case "N": setDecision("exclude"); break;
+    case "s": case "S": setDecision("skip"); break;
+    case "w": case "W": toggleSwordFlag(); break;
+    case "b": case "B": cycleBase(); break;
+    case "+": case "=": if (map) map.zoomIn(1); break;
+    case "-": case "_": if (map) map.zoomOut(1); break;
+    case "0": if (map && manifest[idx]) drawStation(manifest[idx]); break;
+    case "g": case "G": { const l = document.getElementById("maps-link"); if (l.href) window.open(l.href, "_blank", "noopener"); break; }
+    case "ArrowLeft": case "k": go(-1); break;
+    case "ArrowRight": case "j": case " ": go(+1); ev.preventDefault(); break;
+  }
+});
+
+const _manifestDir = MANIFEST_PATH.includes("/")
+  ? MANIFEST_PATH.slice(0, MANIFEST_PATH.lastIndexOf("/") + 1)
+  : "";
+loadManifest().then(async m => {
+  manifest = m.map(e => ({...e, image: _manifestDir + e.image}));
+  document.getElementById("jump").max = manifest.length;
+  await seedOverrides();
+  idx = Math.max(0, manifest.findIndex(e => !decisionOf(e)));
+  if (idx === -1) idx = 0;
+  document.title = TITLE;
+  if (localStorage.getItem(BANNER_KEY) !== "1") document.getElementById("banner").hidden = false;
+  renderSaveStatus();
+  document.querySelector("header h1").textContent =
+    TITLE + " — " + (MANIFEST_PATH.replace(/\/?manifest\.json$/,"") || "default");
+  renderCurrent();
+}).catch(err => {
+  document.getElementById("title").textContent = "Could not load " + MANIFEST_PATH;
+});
+</script>
+</body>
+</html>

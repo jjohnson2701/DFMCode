@@ -1,0 +1,46 @@
+2026-06-10 23:02:44,354  INFO  ======================================================================
+2026-06-10 23:02:44,355  INFO  REBUILD DFM / DFMS for 06102026
+2026-06-10 23:02:44,355  INFO  ======================================================================
+2026-06-10 23:02:44,355  INFO  Step 1: load dfm_v1_04282026.parquet and normalize vocab
+2026-06-10 23:02:45,753  INFO    DFM rows: 4,996,138
+2026-06-10 23:02:45,753  INFO  Normalizing source vocabularies on DFM measurement table
+2026-06-10 23:02:46,130  INFO    control_type_cd: 1,401,524 empty-string values -> NaN
+2026-06-10 23:02:46,292  INFO    control_type_cd: 307,699 'Unspecifed' -> 'Unspecified'
+2026-06-10 23:02:46,481  INFO    meas_type: 6,643 empty-string values -> NaN
+2026-06-10 23:02:46,659  INFO    streamflow_method: 6,643 empty-string values -> NaN
+2026-06-10 23:02:46,787  INFO    streamflow_method: 14 'QSCM' -> 'QSCMM'
+2026-06-10 23:02:49,129  INFO    informational: 147 rows share a full measurement key (distinct content, retained)
+2026-06-10 23:02:54,573  INFO    wrote <ROOT>/SWOT/data/List1_DFM/dfm_v1_06102026.parquet  (4,996,138 rows x 32 cols)
+2026-06-10 23:04:19,113  INFO    wrote <ROOT>/SWOT/data/List1_DFM/dfm_v1_06102026.csv.gz
+2026-06-10 23:04:19,113  INFO  Step 2: match stations to SWORD nodes (exact great-circle NN)
+2026-06-10 23:04:19,977  INFO    unique stations: 75,667  (USA 73,719, BRA 1,948; 39 site_no values shared across countries)
+2026-06-10 23:04:19,979  INFO  Loading SWORD na nodes from na_sword_nodes_v17b.gpkg ...
+2026-06-10 23:05:48,524  INFO    1,705,705 nodes
+2026-06-10 23:05:48,525  INFO    cKDTree nearest-node query (73,719 stations) ...
+2026-06-10 23:05:55,035  INFO    joining reach attrs (swot_obs, swot_orbit) ...
+2026-06-10 23:05:55,604  INFO  Loading SWORD sa nodes from sa_sword_nodes_v17b.gpkg ...
+2026-06-10 23:07:32,145  INFO    2,135,054 nodes
+2026-06-10 23:07:32,145  INFO    cKDTree nearest-node query (1,948 stations) ...
+2026-06-10 23:07:32,690  INFO    joining reach attrs (swot_obs, swot_orbit) ...
+2026-06-10 23:07:36,200  INFO  Applying production filters: max(2.0xW, 200 m), DA <= 0.3 (symmetric), cap 5,000 m
+2026-06-10 23:07:36,330  INFO    Cleanup A (lake_match):  -444
+2026-06-10 23:07:36,330  INFO    Cleanup B (>5,000 m): -8
+2026-06-10 23:07:36,330  INFO    matched after cleanup:   4,985  (was 5,437)
+2026-06-10 23:07:36,331  INFO  No manual overrides file (manual_match_overrides.csv); skipping
+2026-06-10 23:07:36,336  INFO    review_distance_only: 1,677 matched stations
+2026-06-10 23:07:36,336  INFO    near_miss_2km:        1,866 unmatched candidates
+2026-06-10 23:07:36,336  INFO    matched (passed filters + overrides): 4,985
+2026-06-10 23:07:36,336  INFO  Step 3: build DFMS station-matches table
+2026-06-10 23:07:36,339  INFO    matched but excluded from DFMS by swot_obs: 89 ({'swot_obs_zero': 89})
+2026-06-10 23:07:37,354  INFO    wrote <ROOT>/SWOT/data/List1_DFM/dfm_v1_all_station_matches_06102026.parquet  (75,667 rows)
+2026-06-10 23:07:37,382  INFO    wrote <ROOT>/SWOT/data/List1_DFM/dfms_v1_station_matches_06102026.parquet  (4,896 rows x 22 cols)
+2026-06-10 23:07:37,489  INFO    wrote <ROOT>/SWOT/data/List1_DFM/dfms_v1_station_matches_06102026.csv.gz
+2026-06-10 23:07:37,489  INFO    DFMS stations: 4,896 (active SWOT era: 2,037)
+2026-06-10 23:07:37,490  INFO    by country: {'BRA': 777, 'USA': 4119}
+2026-06-10 23:07:37,490  INFO  Step 4: build DFMS measurement table
+2026-06-10 23:07:40,505  INFO    wrote <ROOT>/SWOT/data/List1_DFM/dfms_v1_06102026.parquet  (905,568 rows x 47 cols)
+2026-06-10 23:08:02,108  INFO    wrote <ROOT>/SWOT/data/List1_DFM/dfms_v1_06102026.csv.gz
+2026-06-10 23:08:02,178  INFO    DFMS measurements: 905,568 rows (4,896 unique stations)
+2026-06-10 23:08:02,178  INFO  ======================================================================
+2026-06-10 23:08:02,178  INFO  DONE.  06102026 outputs written to <ROOT>/SWOT/data/List1_DFM
+2026-06-10 23:08:02,179  INFO  ======================================================================

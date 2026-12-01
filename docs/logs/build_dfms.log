@@ -1,0 +1,84 @@
+2026-07-22 17:55:50,276  INFO  ======================================================================
+2026-07-22 17:55:50,276  INFO  REBUILD DFMS for 07222026  (decision-log override ingest; matching/lake logic unchanged from 06152026)
+2026-07-22 17:55:50,276  INFO  ======================================================================
+2026-07-22 17:55:50,276  INFO  Step 1: load frozen DFM dfm_v1_06102026.parquet (unchanged this build)
+2026-07-22 17:55:55,301  INFO    DFM rows: 4,996,138  stations: 75,754
+2026-07-22 17:55:55,301  INFO  Step 2: match stations to SWORD nodes (exact great-circle NN)
+2026-07-22 17:55:56,621  INFO    unique stations: 75,667  (USA 73,719, BRA 1,948; 39 site_no values shared across countries)
+2026-07-22 17:55:56,626  INFO  Loading SWORD na nodes from na_sword_nodes_v17b.gpkg ...
+2026-07-22 17:57:08,381  INFO    1,705,705 nodes
+2026-07-22 17:57:08,381  INFO    cKDTree nearest-node query (73,719 stations) ...
+2026-07-22 17:57:15,304  INFO    joining reach attrs (swot_obs, swot_orbit) ...
+2026-07-22 17:57:17,790  INFO  Loading SWORD sa nodes from sa_sword_nodes_v17b.gpkg ...
+2026-07-22 17:58:42,551  INFO    2,135,054 nodes
+2026-07-22 17:58:42,552  INFO    cKDTree nearest-node query (1,948 stations) ...
+2026-07-22 17:58:43,074  INFO    joining reach attrs (swot_obs, swot_orbit) ...
+2026-07-22 17:58:46,238  INFO  Applying production filters: max(2.0xW, 200 m), DA <= 0.3 (symmetric), cap 5,000 m, lake-drop flags (1, 2) on ALL paths (flag 3 kept)
+2026-07-22 17:58:46,352  INFO    Cleanup A (lake_match flags (1, 2), all paths): -463
+2026-07-22 17:58:46,352  INFO    Cleanup B (>5,000 m):                    -14
+2026-07-22 17:58:46,352  INFO    matched after cleanup:   4,960  (was 5,437)
+2026-07-22 17:58:46,365  INFO  Ingesting review decisions from dfms_review_decisions_combined_07222026.csv: 7,045 rows
+2026-07-22 17:58:46,395  WARNING    target not found (skipped): USA 12870000
+2026-07-22 17:58:46,395  WARNING    target not found (skipped): USA 13550000
+2026-07-22 17:58:46,395  WARNING    target not found (skipped): USA 14855000
+2026-07-22 17:58:46,395  WARNING    target not found (skipped): USA 15550000
+2026-07-22 17:58:46,395  WARNING    target not found (skipped): USA 15580000
+2026-07-22 17:58:46,395  WARNING    target not found (skipped): USA 19300000
+2026-07-22 17:58:46,395  WARNING    target not found (skipped): USA 25750000
+2026-07-22 17:58:46,395  WARNING    target not found (skipped): USA 30058000
+2026-07-22 17:58:46,395  WARNING    target not found (skipped): USA 33480000
+2026-07-22 17:58:46,396  WARNING    target not found (skipped): USA 34130000
+2026-07-22 17:58:46,396  WARNING    target not found (skipped): USA 34479000
+2026-07-22 17:58:46,396  WARNING    target not found (skipped): USA 37580000
+2026-07-22 17:58:46,396  WARNING    target not found (skipped): USA 45910001
+2026-07-22 17:58:46,396  WARNING    target not found (skipped): USA 46902000
+2026-07-22 17:58:46,396  WARNING    target not found (skipped): USA 51350000
+2026-07-22 17:58:46,396  WARNING    target not found (skipped): USA 56860000
+2026-07-22 17:58:46,396  WARNING    target not found (skipped): USA 60381000
+2026-07-22 17:58:46,396  WARNING    target not found (skipped): USA 63003100
+2026-07-22 17:58:46,396  WARNING    target not found (skipped): USA 64702000
+2026-07-22 17:58:46,396  WARNING    target not found (skipped): USA 64723000
+2026-07-22 17:58:46,396  WARNING    target not found (skipped): USA 73480000
+2026-07-22 17:58:46,396  WARNING    target not found (skipped): USA 83677000
+2026-07-22 17:58:46,396  WARNING    target not found (skipped): USA 83680000
+2026-07-22 17:58:46,396  WARNING    target not found (skipped): USA 84559800
+2026-07-22 17:58:46,397  WARNING    target not found (skipped): USA 84560000
+2026-07-22 17:58:46,397  WARNING    target not found (skipped): USA 87590000
+2026-07-22 17:58:46,414  WARNING    12 row(s) carry an unsupported node_override ({'pair': 11, 'exclude': 1}) — decision DEFERRED; station keeps its automatic match. Needs manual node repointing:
+2026-07-22 17:58:46,414  WARNING        deferred: BRA 12845000 decision=pair node_override=-3.0
+2026-07-22 17:58:46,414  WARNING        deferred: BRA 33190000 decision=pair node_override=63104300160271.0
+2026-07-22 17:58:46,414  WARNING        deferred: BRA 33286000 decision=pair node_override=63106500050321.0
+2026-07-22 17:58:46,414  WARNING        deferred: BRA 33365500 decision=pair node_override=-6.0
+2026-07-22 17:58:46,414  WARNING        deferred: BRA 58250000 decision=pair node_override=63580900180031.0
+2026-07-22 17:58:46,414  WARNING        deferred: BRA 63950280 decision=pair node_override=-2.0
+2026-07-22 17:58:46,414  WARNING        deferred: USA 01570400 decision=pair node_override=1.0
+2026-07-22 17:58:46,415  WARNING        deferred: USA 02178000 decision=pair node_override=-1.0
+2026-07-22 17:58:46,415  WARNING        deferred: USA 03600440 decision=pair node_override=1.0
+2026-07-22 17:58:46,415  WARNING        deferred: USA 04062492 decision=exclude node_override=-1.0
+2026-07-22 17:58:46,415  WARNING        deferred: USA 443930101225501 decision=pair node_override=1.0
+2026-07-22 17:58:46,415  WARNING        deferred: USA 613653149045600 decision=pair node_override=-1.0
+2026-07-22 17:58:46,416  INFO    26 applied row(s) carry sword_flag (annotation only, no effect)
+2026-07-22 17:58:46,432  INFO    pair:    4,680 rows  (newly matched:   544)
+2026-07-22 17:58:46,432  INFO    exclude: 2,327 rows  (newly unmatched: 630)
+2026-07-22 17:58:46,432  INFO    skip:    0 rows  (no-op, automatic result kept)
+2026-07-22 17:58:46,432  INFO    deferred node_override: 12;  not-found: 26;  unknown decision: 0
+2026-07-22 17:58:46,442  INFO    review_distance_only: 145 matched stations
+2026-07-22 17:58:46,442  INFO    near_miss_2km:        8 unmatched candidates
+2026-07-22 17:58:46,442  INFO    matched (passed filters + decisions): 4,874
+2026-07-22 17:58:46,442  INFO  Step 3: build DFMS station-matches table
+2026-07-22 17:58:46,444  INFO    matched but excluded from DFMS by swot_obs: 105 ({'swot_obs_zero': 105})
+2026-07-22 17:58:47,866  INFO    wrote <ROOT>/SWOT/data/List1_DFM/dfm_v1_all_station_matches_07222026.parquet  (75,667 rows)
+2026-07-22 17:58:47,932  INFO    wrote <ROOT>/SWOT/data/List1_DFM/dfms_v1_station_matches_07222026.parquet  (4,769 rows x 22 cols)
+2026-07-22 17:58:48,037  INFO    wrote <ROOT>/SWOT/data/List1_DFM/dfms_v1_station_matches_07222026.csv.gz
+2026-07-22 17:58:48,038  INFO    DFMS stations: 4,769 (active SWOT era: 2,223)
+2026-07-22 17:58:48,038  INFO    by country: {'BRA': 878, 'USA': 3891}
+2026-07-22 17:58:48,039  INFO    sword_lakeflag distribution: {0: 4559, 3: 126, 1: 79, 2: 5}
+2026-07-22 17:58:48,039  INFO  Step 4: build DFMS measurement table
+2026-07-22 17:58:52,359  INFO    wrote <ROOT>/SWOT/data/List1_DFM/dfms_v1_07222026.parquet  (996,267 rows x 47 cols)
+2026-07-22 17:59:15,400  INFO    wrote <ROOT>/SWOT/data/List1_DFM/dfms_v1_07222026.csv.gz
+2026-07-22 17:59:15,483  INFO    DFMS measurements: 996,267 rows (4,769 unique stations)
+2026-07-22 17:59:15,484  INFO  ======================================================================
+2026-07-22 17:59:15,484  INFO  DONE.  07222026 DFMS outputs written to <ROOT>/SWOT/data/List1_DFM
+2026-07-22 17:59:15,484  INFO  NOTE: DFM.v1 unchanged — continue to use dfm_v1_06102026.parquet
+2026-07-22 17:59:15,484  INFO  ======================================================================
+

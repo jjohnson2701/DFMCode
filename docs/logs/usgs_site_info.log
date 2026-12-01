@@ -1,0 +1,25 @@
+2026-02-24 12:10:03,296 - INFO - ============================================================
+2026-02-24 12:10:03,296 - INFO - FETCH NWIS SITE INFO FOR ALL DFM STATIONS
+2026-02-24 12:10:03,296 - INFO - ============================================================
+2026-02-24 12:10:03,297 - INFO - Reading station IDs from <HOME>
+2026-02-24 12:10:03,947 - INFO -   73,788 unique stations
+2026-02-24 12:10:03,948 - INFO -   738 batches of up to 100 sites each
+2026-02-24 12:10:03,949 - INFO -   0 batches already downloaded, 738 remaining
+2026-02-24 12:10:33,961 - INFO - Progress: 50/738 batches (50 ok, 0 failed)
+2026-02-24 12:11:03,224 - INFO - Progress: 100/738 batches (100 ok, 0 failed)
+2026-02-24 12:11:31,194 - INFO - Progress: 150/738 batches (150 ok, 0 failed)
+2026-02-24 12:11:59,774 - INFO - Progress: 200/738 batches (200 ok, 0 failed)
+2026-02-24 12:12:29,867 - INFO - Progress: 250/738 batches (250 ok, 0 failed)
+2026-02-24 12:12:59,844 - INFO - Progress: 300/738 batches (300 ok, 0 failed)
+2026-02-24 12:13:27,576 - INFO - Progress: 350/738 batches (350 ok, 0 failed)
+2026-02-24 12:13:55,535 - INFO - Progress: 400/738 batches (400 ok, 0 failed)
+2026-02-24 12:14:23,261 - INFO - Progress: 450/738 batches (450 ok, 0 failed)
+2026-02-24 12:14:51,259 - INFO - Progress: 500/738 batches (500 ok, 0 failed)
+2026-02-24 12:15:19,008 - INFO - Progress: 550/738 batches (550 ok, 0 failed)
+2026-02-24 12:15:47,943 - INFO - Progress: 600/738 batches (600 ok, 0 failed)
+2026-02-24 12:16:18,766 - INFO - Progress: 650/738 batches (650 ok, 0 failed)
+2026-02-24 12:16:49,251 - INFO - Progress: 700/738 batches (700 ok, 0 failed)
+2026-02-24 12:17:10,384 - INFO - Progress: 738/738 batches (738 ok, 0 failed)
+2026-02-24 12:17:10,885 - INFO - ============================================================
+2026-02-24 12:17:10,886 - INFO - Complete. 738 batches saved, 0 failed.
+2026-02-24 12:17:10,886 - INFO - ============================================================

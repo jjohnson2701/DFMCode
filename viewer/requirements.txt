@@ -1,0 +1,9 @@
+# Tested with these versions (2026-11-02); newer releases should work.
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+geopandas>=1.0
+pyogrio>=0.7
+shapely>=2.0
+matplotlib>=3.7
+contextily>=1.4

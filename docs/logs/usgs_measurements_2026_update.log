@@ -1,0 +1,189 @@
+2026-01-25 22:24:09,500 - INFO - ============================================================
+2026-01-25 22:24:09,500 - INFO - DOWNLOAD RECENT USGS MEASUREMENTS
+2026-01-25 22:24:09,500 - INFO - ============================================================
+2026-01-25 22:24:09,500 - INFO - Begin date filter: 2025-02-01
+2026-01-25 22:24:09,500 - INFO - Total existing sites: 73,833
+2026-01-25 22:24:09,500 - INFO - Output directory: <ROOT>/SWOT_vol2/Feb24/usgs_data/rdb_files_update_jan2026
+2026-01-25 22:24:10,260 - INFO - Already processed in this run: 0
+2026-01-25 22:24:10,261 - INFO - Using 8 parallel workers
+2026-01-25 22:24:10,261 - INFO - ------------------------------------------------------------
+2026-01-25 22:24:50,468 - INFO - Progress: 500/73,833 (0.7%) | With data: 113 | No new: 387 | Errors: 0 | Measurements: 881 | Rate: 12.4/s | ETA: 98.3min
+2026-01-25 22:25:30,000 - INFO - Progress: 1,000/73,833 (1.4%) | With data: 151 | No new: 849 | Errors: 0 | Measurements: 1,101 | Rate: 12.5/s | ETA: 96.8min
+2026-01-25 22:26:09,287 - INFO - Progress: 1,500/73,833 (2.0%) | With data: 188 | No new: 1,312 | Errors: 0 | Measurements: 1,318 | Rate: 12.6/s | ETA: 95.7min
+2026-01-25 22:26:50,369 - INFO - Progress: 2,000/73,833 (2.7%) | With data: 313 | No new: 1,687 | Errors: 0 | Measurements: 2,023 | Rate: 12.5/s | ETA: 95.8min
+2026-01-25 22:27:30,475 - INFO - Progress: 2,500/73,833 (3.4%) | With data: 386 | No new: 2,114 | Errors: 0 | Measurements: 2,460 | Rate: 12.5/s | ETA: 95.2min
+2026-01-25 22:28:10,017 - INFO - Progress: 3,000/73,833 (4.1%) | With data: 452 | No new: 2,548 | Errors: 0 | Measurements: 2,852 | Rate: 12.5/s | ETA: 94.3min
+2026-01-25 22:28:49,249 - INFO - Progress: 3,500/73,833 (4.7%) | With data: 501 | No new: 2,999 | Errors: 0 | Measurements: 3,132 | Rate: 12.5/s | ETA: 93.4min
+2026-01-25 22:29:28,137 - INFO - Progress: 4,000/73,833 (5.4%) | With data: 568 | No new: 3,432 | Errors: 0 | Measurements: 3,455 | Rate: 12.6/s | ETA: 92.5min
+2026-01-25 22:30:08,678 - INFO - Progress: 4,500/73,833 (6.1%) | With data: 658 | No new: 3,842 | Errors: 0 | Measurements: 3,841 | Rate: 12.6/s | ETA: 92.0min
+2026-01-25 22:30:47,677 - INFO - Progress: 5,000/73,833 (6.8%) | With data: 735 | No new: 4,265 | Errors: 0 | Measurements: 4,177 | Rate: 12.6/s | ETA: 91.2min
+2026-01-25 22:31:27,110 - INFO - Progress: 5,500/73,833 (7.4%) | With data: 803 | No new: 4,697 | Errors: 0 | Measurements: 4,534 | Rate: 12.6/s | ETA: 90.5min
+2026-01-25 22:32:06,688 - INFO - Progress: 6,000/73,833 (8.1%) | With data: 865 | No new: 5,135 | Errors: 0 | Measurements: 4,870 | Rate: 12.6/s | ETA: 89.8min
+2026-01-25 22:32:46,830 - INFO - Progress: 6,500/73,833 (8.8%) | With data: 920 | No new: 5,580 | Errors: 0 | Measurements: 5,307 | Rate: 12.6/s | ETA: 89.2min
+2026-01-25 22:33:27,251 - INFO - Progress: 7,000/73,833 (9.5%) | With data: 987 | No new: 6,013 | Errors: 0 | Measurements: 5,841 | Rate: 12.6/s | ETA: 88.6min
+2026-01-25 22:34:08,447 - INFO - Progress: 7,500/73,833 (10.2%) | With data: 1,101 | No new: 6,399 | Errors: 0 | Measurements: 6,351 | Rate: 12.5/s | ETA: 88.2min
+2026-01-25 22:34:47,931 - INFO - Progress: 8,000/73,833 (10.8%) | With data: 1,216 | No new: 6,755 | Errors: 29 | Measurements: 7,144 | Rate: 12.5/s | ETA: 87.5min
+2026-01-25 22:35:27,112 - INFO - Progress: 8,500/73,833 (11.5%) | With data: 1,285 | No new: 7,186 | Errors: 29 | Measurements: 7,559 | Rate: 12.6/s | ETA: 86.7min
+2026-01-25 22:36:06,644 - INFO - Progress: 9,000/73,833 (12.2%) | With data: 1,352 | No new: 7,619 | Errors: 29 | Measurements: 8,054 | Rate: 12.6/s | ETA: 86.0min
+2026-01-25 22:36:45,900 - INFO - Progress: 9,500/73,833 (12.9%) | With data: 1,416 | No new: 8,055 | Errors: 29 | Measurements: 8,402 | Rate: 12.6/s | ETA: 85.3min
+2026-01-25 22:37:25,649 - INFO - Progress: 10,000/73,833 (13.5%) | With data: 1,486 | No new: 8,485 | Errors: 29 | Measurements: 8,742 | Rate: 12.6/s | ETA: 84.6min
+2026-01-25 22:38:07,338 - INFO - Progress: 10,500/73,833 (14.2%) | With data: 1,615 | No new: 8,856 | Errors: 29 | Measurements: 9,623 | Rate: 12.5/s | ETA: 84.2min
+2026-01-25 22:38:50,075 - INFO - Progress: 11,000/73,833 (14.9%) | With data: 1,848 | No new: 9,123 | Errors: 29 | Measurements: 11,008 | Rate: 12.5/s | ETA: 83.8min
+2026-01-25 22:39:29,726 - INFO - Progress: 11,500/73,833 (15.6%) | With data: 1,915 | No new: 9,556 | Errors: 29 | Measurements: 11,540 | Rate: 12.5/s | ETA: 83.1min
+2026-01-25 22:40:10,460 - INFO - Progress: 12,000/73,833 (16.3%) | With data: 1,968 | No new: 10,003 | Errors: 29 | Measurements: 11,873 | Rate: 12.5/s | ETA: 82.5min
+2026-01-25 22:40:49,586 - INFO - Progress: 12,500/73,833 (16.9%) | With data: 2,044 | No new: 10,427 | Errors: 29 | Measurements: 12,477 | Rate: 12.5/s | ETA: 81.7min
+2026-01-25 22:41:30,472 - INFO - Progress: 13,000/73,833 (17.6%) | With data: 2,187 | No new: 10,784 | Errors: 29 | Measurements: 13,650 | Rate: 12.5/s | ETA: 81.1min
+2026-01-25 22:42:12,141 - INFO - Progress: 13,500/73,833 (18.3%) | With data: 2,347 | No new: 11,124 | Errors: 29 | Measurements: 14,906 | Rate: 12.5/s | ETA: 80.6min
+2026-01-25 22:42:51,716 - INFO - Progress: 14,000/73,833 (19.0%) | With data: 2,395 | No new: 11,576 | Errors: 29 | Measurements: 15,258 | Rate: 12.5/s | ETA: 79.9min
+2026-01-25 22:43:30,427 - INFO - Progress: 14,500/73,833 (19.6%) | With data: 2,467 | No new: 12,004 | Errors: 29 | Measurements: 15,743 | Rate: 12.5/s | ETA: 79.1min
+2026-01-25 22:44:09,602 - INFO - Progress: 15,000/73,833 (20.3%) | With data: 2,515 | No new: 12,456 | Errors: 29 | Measurements: 16,061 | Rate: 12.5/s | ETA: 78.4min
+2026-01-25 22:44:49,632 - INFO - Progress: 15,500/73,833 (21.0%) | With data: 2,570 | No new: 12,900 | Errors: 30 | Measurements: 16,331 | Rate: 12.5/s | ETA: 77.7min
+2026-01-25 22:45:29,206 - INFO - Progress: 16,000/73,833 (21.7%) | With data: 2,642 | No new: 13,328 | Errors: 30 | Measurements: 16,688 | Rate: 12.5/s | ETA: 77.0min
+2026-01-25 22:46:08,259 - INFO - Progress: 16,500/73,833 (22.3%) | With data: 2,692 | No new: 13,778 | Errors: 30 | Measurements: 16,989 | Rate: 12.5/s | ETA: 76.3min
+2026-01-25 22:46:47,855 - INFO - Progress: 17,000/73,833 (23.0%) | With data: 2,740 | No new: 14,230 | Errors: 30 | Measurements: 17,233 | Rate: 12.5/s | ETA: 75.6min
+2026-01-25 22:47:26,374 - INFO - Progress: 17,500/73,833 (23.7%) | With data: 2,791 | No new: 14,679 | Errors: 30 | Measurements: 17,478 | Rate: 12.5/s | ETA: 74.9min
+2026-01-25 22:48:04,620 - INFO - Progress: 18,000/73,833 (24.4%) | With data: 2,849 | No new: 15,121 | Errors: 30 | Measurements: 17,769 | Rate: 12.5/s | ETA: 74.2min
+2026-01-25 22:48:45,437 - INFO - Progress: 18,500/73,833 (25.1%) | With data: 2,995 | No new: 15,475 | Errors: 30 | Measurements: 18,552 | Rate: 12.5/s | ETA: 73.5min
+2026-01-25 22:49:26,275 - INFO - Progress: 19,000/73,833 (25.7%) | With data: 3,094 | No new: 15,876 | Errors: 30 | Measurements: 18,964 | Rate: 12.5/s | ETA: 72.9min
+2026-01-25 22:50:09,378 - INFO - Progress: 19,500/73,833 (26.4%) | With data: 3,260 | No new: 16,210 | Errors: 30 | Measurements: 19,780 | Rate: 12.5/s | ETA: 72.4min
+2026-01-25 22:50:50,839 - INFO - Progress: 20,000/73,833 (27.1%) | With data: 3,368 | No new: 16,602 | Errors: 30 | Measurements: 20,437 | Rate: 12.5/s | ETA: 71.8min
+2026-01-25 22:51:32,231 - INFO - Progress: 20,500/73,833 (27.8%) | With data: 3,520 | No new: 16,950 | Errors: 30 | Measurements: 21,445 | Rate: 12.5/s | ETA: 71.2min
+2026-01-25 22:52:11,026 - INFO - Progress: 21,000/73,833 (28.4%) | With data: 3,546 | No new: 17,424 | Errors: 30 | Measurements: 21,591 | Rate: 12.5/s | ETA: 70.5min
+2026-01-25 22:52:49,473 - INFO - Progress: 21,500/73,833 (29.1%) | With data: 3,565 | No new: 17,905 | Errors: 30 | Measurements: 21,716 | Rate: 12.5/s | ETA: 69.7min
+2026-01-25 22:53:28,157 - INFO - Progress: 22,000/73,833 (29.8%) | With data: 3,609 | No new: 18,361 | Errors: 30 | Measurements: 22,017 | Rate: 12.5/s | ETA: 69.0min
+2026-01-25 22:54:07,025 - INFO - Progress: 22,500/73,833 (30.5%) | With data: 3,630 | No new: 18,840 | Errors: 30 | Measurements: 22,132 | Rate: 12.5/s | ETA: 68.3min
+2026-01-25 22:54:46,371 - INFO - Progress: 23,000/73,833 (31.2%) | With data: 3,650 | No new: 19,320 | Errors: 30 | Measurements: 22,231 | Rate: 12.5/s | ETA: 67.6min
+2026-01-25 22:55:25,058 - INFO - Progress: 23,500/73,833 (31.8%) | With data: 3,668 | No new: 19,802 | Errors: 30 | Measurements: 22,326 | Rate: 12.5/s | ETA: 66.9min
+2026-01-25 22:56:03,449 - INFO - Progress: 24,000/73,833 (32.5%) | With data: 3,681 | No new: 20,289 | Errors: 30 | Measurements: 22,414 | Rate: 12.5/s | ETA: 66.2min
+2026-01-25 22:56:41,371 - INFO - Progress: 24,500/73,833 (33.2%) | With data: 3,692 | No new: 20,778 | Errors: 30 | Measurements: 22,480 | Rate: 12.6/s | ETA: 65.5min
+2026-01-25 22:57:18,961 - INFO - Progress: 25,000/73,833 (33.9%) | With data: 3,705 | No new: 21,265 | Errors: 30 | Measurements: 22,564 | Rate: 12.6/s | ETA: 64.7min
+2026-01-25 22:57:58,281 - INFO - Progress: 25,500/73,833 (34.5%) | With data: 3,757 | No new: 21,713 | Errors: 30 | Measurements: 22,937 | Rate: 12.6/s | ETA: 64.1min
+2026-01-25 22:58:36,108 - INFO - Progress: 26,000/73,833 (35.2%) | With data: 3,776 | No new: 22,194 | Errors: 30 | Measurements: 23,057 | Rate: 12.6/s | ETA: 63.3min
+2026-01-25 22:59:15,804 - INFO - Progress: 26,500/73,833 (35.9%) | With data: 3,838 | No new: 22,632 | Errors: 30 | Measurements: 23,509 | Rate: 12.6/s | ETA: 62.7min
+2026-01-25 22:59:56,490 - INFO - Progress: 27,000/73,833 (36.6%) | With data: 3,914 | No new: 23,056 | Errors: 30 | Measurements: 23,997 | Rate: 12.6/s | ETA: 62.0min
+2026-01-25 23:00:38,371 - INFO - Progress: 27,500/73,833 (37.2%) | With data: 3,951 | No new: 23,516 | Errors: 33 | Measurements: 24,225 | Rate: 12.6/s | ETA: 61.4min
+2026-01-25 23:01:18,331 - INFO - Progress: 28,000/73,833 (37.9%) | With data: 3,972 | No new: 23,995 | Errors: 33 | Measurements: 24,348 | Rate: 12.6/s | ETA: 60.8min
+2026-01-25 23:01:56,014 - INFO - Progress: 28,500/73,833 (38.6%) | With data: 3,996 | No new: 24,471 | Errors: 33 | Measurements: 24,482 | Rate: 12.6/s | ETA: 60.1min
+2026-01-25 23:02:33,673 - INFO - Progress: 29,000/73,833 (39.3%) | With data: 4,021 | No new: 24,946 | Errors: 33 | Measurements: 24,645 | Rate: 12.6/s | ETA: 59.3min
+2026-01-25 23:03:12,142 - INFO - Progress: 29,500/73,833 (40.0%) | With data: 4,049 | No new: 25,418 | Errors: 33 | Measurements: 24,803 | Rate: 12.6/s | ETA: 58.7min
+2026-01-25 23:03:51,320 - INFO - Progress: 30,000/73,833 (40.6%) | With data: 4,079 | No new: 25,888 | Errors: 33 | Measurements: 25,038 | Rate: 12.6/s | ETA: 58.0min
+2026-01-25 23:04:31,850 - INFO - Progress: 30,500/73,833 (41.3%) | With data: 4,223 | No new: 26,244 | Errors: 33 | Measurements: 25,723 | Rate: 12.6/s | ETA: 57.3min
+2026-01-25 23:05:11,832 - INFO - Progress: 31,000/73,833 (42.0%) | With data: 4,286 | No new: 26,681 | Errors: 33 | Measurements: 26,056 | Rate: 12.6/s | ETA: 56.7min
+2026-01-25 23:05:50,562 - INFO - Progress: 31,500/73,833 (42.7%) | With data: 4,344 | No new: 27,123 | Errors: 33 | Measurements: 26,340 | Rate: 12.6/s | ETA: 56.0min
+2026-01-25 23:06:32,830 - INFO - Progress: 32,000/73,833 (43.3%) | With data: 4,488 | No new: 27,479 | Errors: 33 | Measurements: 27,237 | Rate: 12.6/s | ETA: 55.4min
+2026-01-25 23:07:12,702 - INFO - Progress: 32,500/73,833 (44.0%) | With data: 4,540 | No new: 27,927 | Errors: 33 | Measurements: 27,578 | Rate: 12.6/s | ETA: 54.7min
+2026-01-25 23:07:51,858 - INFO - Progress: 33,000/73,833 (44.7%) | With data: 4,586 | No new: 28,381 | Errors: 33 | Measurements: 27,844 | Rate: 12.6/s | ETA: 54.1min
+2026-01-25 23:08:32,307 - INFO - Progress: 33,500/73,833 (45.4%) | With data: 4,648 | No new: 28,819 | Errors: 33 | Measurements: 28,136 | Rate: 12.6/s | ETA: 53.4min
+2026-01-25 23:09:11,961 - INFO - Progress: 34,000/73,833 (46.0%) | With data: 4,694 | No new: 29,273 | Errors: 33 | Measurements: 28,418 | Rate: 12.6/s | ETA: 52.8min
+2026-01-25 23:09:51,621 - INFO - Progress: 34,500/73,833 (46.7%) | With data: 4,786 | No new: 29,681 | Errors: 33 | Measurements: 29,028 | Rate: 12.6/s | ETA: 52.1min
+2026-01-25 23:10:30,975 - INFO - Progress: 35,000/73,833 (47.4%) | With data: 4,870 | No new: 30,097 | Errors: 33 | Measurements: 29,556 | Rate: 12.6/s | ETA: 51.4min
+2026-01-25 23:11:12,861 - INFO - Progress: 35,500/73,833 (48.1%) | With data: 5,036 | No new: 30,431 | Errors: 33 | Measurements: 30,673 | Rate: 12.6/s | ETA: 50.8min
+2026-01-25 23:11:55,501 - INFO - Progress: 36,000/73,833 (48.8%) | With data: 5,185 | No new: 30,782 | Errors: 33 | Measurements: 31,495 | Rate: 12.6/s | ETA: 50.2min
+2026-01-25 23:12:35,939 - INFO - Progress: 36,500/73,833 (49.4%) | With data: 5,291 | No new: 31,176 | Errors: 33 | Measurements: 32,054 | Rate: 12.6/s | ETA: 49.5min
+2026-01-25 23:13:19,199 - INFO - Progress: 37,000/73,833 (50.1%) | With data: 5,456 | No new: 31,511 | Errors: 33 | Measurements: 32,900 | Rate: 12.5/s | ETA: 48.9min
+2026-01-25 23:13:59,620 - INFO - Progress: 37,500/73,833 (50.8%) | With data: 5,581 | No new: 31,886 | Errors: 33 | Measurements: 33,735 | Rate: 12.5/s | ETA: 48.3min
+2026-01-25 23:14:41,486 - INFO - Progress: 38,000/73,833 (51.5%) | With data: 5,720 | No new: 32,247 | Errors: 33 | Measurements: 35,038 | Rate: 12.5/s | ETA: 47.6min
+2026-01-25 23:15:25,253 - INFO - Progress: 38,500/73,833 (52.1%) | With data: 5,918 | No new: 32,549 | Errors: 33 | Measurements: 36,605 | Rate: 12.5/s | ETA: 47.0min
+2026-01-25 23:16:05,785 - INFO - Progress: 39,000/73,833 (52.8%) | With data: 6,033 | No new: 32,934 | Errors: 33 | Measurements: 37,326 | Rate: 12.5/s | ETA: 46.4min
+2026-01-25 23:16:47,025 - INFO - Progress: 39,500/73,833 (53.5%) | With data: 6,132 | No new: 33,335 | Errors: 33 | Measurements: 37,917 | Rate: 12.5/s | ETA: 45.7min
+2026-01-25 23:17:28,768 - INFO - Progress: 40,000/73,833 (54.2%) | With data: 6,299 | No new: 33,668 | Errors: 33 | Measurements: 39,520 | Rate: 12.5/s | ETA: 45.1min
+2026-01-25 23:18:09,832 - INFO - Progress: 40,500/73,833 (54.9%) | With data: 6,424 | No new: 34,043 | Errors: 33 | Measurements: 40,241 | Rate: 12.5/s | ETA: 44.4min
+2026-01-25 23:18:51,310 - INFO - Progress: 41,000/73,833 (55.5%) | With data: 6,505 | No new: 34,462 | Errors: 33 | Measurements: 40,629 | Rate: 12.5/s | ETA: 43.8min
+2026-01-25 23:19:31,065 - INFO - Progress: 41,500/73,833 (56.2%) | With data: 6,585 | No new: 34,882 | Errors: 33 | Measurements: 41,071 | Rate: 12.5/s | ETA: 43.1min
+2026-01-25 23:20:24,336 - INFO - Progress: 42,000/73,833 (56.9%) | With data: 6,682 | No new: 35,285 | Errors: 33 | Measurements: 41,575 | Rate: 12.4/s | ETA: 42.6min
+2026-01-25 23:21:05,268 - INFO - Progress: 42,500/73,833 (57.6%) | With data: 6,767 | No new: 35,700 | Errors: 33 | Measurements: 42,038 | Rate: 12.4/s | ETA: 42.0min
+2026-01-25 23:21:49,752 - INFO - Progress: 43,000/73,833 (58.2%) | With data: 7,032 | No new: 35,935 | Errors: 33 | Measurements: 43,604 | Rate: 12.4/s | ETA: 41.3min
+2026-01-25 23:22:34,225 - INFO - Progress: 43,500/73,833 (58.9%) | With data: 7,290 | No new: 36,177 | Errors: 33 | Measurements: 45,251 | Rate: 12.4/s | ETA: 40.7min
+2026-01-25 23:23:17,908 - INFO - Progress: 44,000/73,833 (59.6%) | With data: 7,491 | No new: 36,476 | Errors: 33 | Measurements: 46,495 | Rate: 12.4/s | ETA: 40.1min
+2026-01-25 23:24:03,223 - INFO - Progress: 44,500/73,833 (60.3%) | With data: 7,769 | No new: 36,698 | Errors: 33 | Measurements: 48,571 | Rate: 12.4/s | ETA: 39.5min
+2026-01-25 23:24:46,396 - INFO - Progress: 45,000/73,833 (60.9%) | With data: 7,976 | No new: 36,991 | Errors: 33 | Measurements: 50,349 | Rate: 12.4/s | ETA: 38.8min
+2026-01-25 23:25:29,228 - INFO - Progress: 45,500/73,833 (61.6%) | With data: 8,185 | No new: 37,282 | Errors: 33 | Measurements: 51,985 | Rate: 12.4/s | ETA: 38.2min
+2026-01-25 23:26:11,463 - INFO - Progress: 46,000/73,833 (62.3%) | With data: 8,351 | No new: 37,616 | Errors: 33 | Measurements: 53,550 | Rate: 12.4/s | ETA: 37.5min
+2026-01-25 23:26:52,904 - INFO - Progress: 46,500/73,833 (63.0%) | With data: 8,485 | No new: 37,982 | Errors: 33 | Measurements: 55,133 | Rate: 12.4/s | ETA: 36.9min
+2026-01-25 23:27:36,090 - INFO - Progress: 47,000/73,833 (63.7%) | With data: 8,724 | No new: 38,243 | Errors: 33 | Measurements: 57,496 | Rate: 12.3/s | ETA: 36.2min
+2026-01-25 23:28:20,836 - INFO - Progress: 47,500/73,833 (64.3%) | With data: 9,013 | No new: 38,454 | Errors: 33 | Measurements: 59,658 | Rate: 12.3/s | ETA: 35.6min
+2026-01-25 23:29:02,846 - INFO - Progress: 48,000/73,833 (65.0%) | With data: 9,147 | No new: 38,820 | Errors: 33 | Measurements: 60,744 | Rate: 12.3/s | ETA: 34.9min
+2026-01-25 23:29:42,353 - INFO - Progress: 48,500/73,833 (65.7%) | With data: 9,199 | No new: 39,268 | Errors: 33 | Measurements: 61,052 | Rate: 12.3/s | ETA: 34.2min
+2026-01-25 23:30:23,524 - INFO - Progress: 49,000/73,833 (66.4%) | With data: 9,302 | No new: 39,665 | Errors: 33 | Measurements: 61,746 | Rate: 12.3/s | ETA: 33.6min
+2026-01-25 23:31:04,937 - INFO - Progress: 49,500/73,833 (67.0%) | With data: 9,393 | No new: 40,074 | Errors: 33 | Measurements: 62,252 | Rate: 12.3/s | ETA: 32.9min
+2026-01-25 23:31:44,945 - INFO - Progress: 50,000/73,833 (67.7%) | With data: 9,454 | No new: 40,513 | Errors: 33 | Measurements: 62,674 | Rate: 12.3/s | ETA: 32.2min
+2026-01-25 23:32:25,224 - INFO - Progress: 50,500/73,833 (68.4%) | With data: 9,547 | No new: 40,920 | Errors: 33 | Measurements: 63,338 | Rate: 12.3/s | ETA: 31.5min
+2026-01-25 23:33:05,564 - INFO - Progress: 51,000/73,833 (69.1%) | With data: 9,640 | No new: 41,326 | Errors: 34 | Measurements: 63,845 | Rate: 12.3/s | ETA: 30.9min
+2026-01-25 23:33:45,770 - INFO - Progress: 51,500/73,833 (69.8%) | With data: 9,706 | No new: 41,760 | Errors: 34 | Measurements: 64,276 | Rate: 12.3/s | ETA: 30.2min
+2026-01-25 23:34:26,472 - INFO - Progress: 52,000/73,833 (70.4%) | With data: 9,827 | No new: 42,139 | Errors: 34 | Measurements: 65,041 | Rate: 12.3/s | ETA: 29.5min
+2026-01-25 23:35:08,360 - INFO - Progress: 52,500/73,833 (71.1%) | With data: 10,001 | No new: 42,465 | Errors: 34 | Measurements: 66,052 | Rate: 12.3/s | ETA: 28.8min
+2026-01-25 23:35:47,986 - INFO - Progress: 53,000/73,833 (71.8%) | With data: 10,073 | No new: 42,893 | Errors: 34 | Measurements: 66,358 | Rate: 12.3/s | ETA: 28.2min
+2026-01-25 23:36:28,021 - INFO - Progress: 53,500/73,833 (72.5%) | With data: 10,172 | No new: 43,294 | Errors: 34 | Measurements: 66,703 | Rate: 12.3/s | ETA: 27.5min
+2026-01-25 23:37:07,577 - INFO - Progress: 54,000/73,833 (73.1%) | With data: 10,236 | No new: 43,730 | Errors: 34 | Measurements: 66,920 | Rate: 12.3/s | ETA: 26.8min
+2026-01-25 23:37:45,515 - INFO - Progress: 54,500/73,833 (73.8%) | With data: 10,236 | No new: 44,230 | Errors: 34 | Measurements: 66,920 | Rate: 12.3/s | ETA: 26.1min
+2026-01-25 23:38:23,926 - INFO - Progress: 55,000/73,833 (74.5%) | With data: 10,236 | No new: 44,730 | Errors: 34 | Measurements: 66,920 | Rate: 12.3/s | ETA: 25.4min
+2026-01-25 23:39:00,613 - INFO - Progress: 55,500/73,833 (75.2%) | With data: 10,236 | No new: 45,230 | Errors: 34 | Measurements: 66,920 | Rate: 12.4/s | ETA: 24.7min
+2026-01-25 23:39:41,038 - INFO - Progress: 56,000/73,833 (75.8%) | With data: 10,270 | No new: 45,696 | Errors: 34 | Measurements: 67,331 | Rate: 12.4/s | ETA: 24.0min
+2026-01-25 23:40:19,473 - INFO - Progress: 56,500/73,833 (76.5%) | With data: 10,275 | No new: 46,191 | Errors: 34 | Measurements: 67,362 | Rate: 12.4/s | ETA: 23.4min
+2026-01-25 23:40:57,512 - INFO - Progress: 57,000/73,833 (77.2%) | With data: 10,278 | No new: 46,688 | Errors: 34 | Measurements: 67,405 | Rate: 12.4/s | ETA: 22.7min
+2026-01-25 23:41:35,697 - INFO - Progress: 57,500/73,833 (77.9%) | With data: 10,279 | No new: 47,187 | Errors: 34 | Measurements: 67,409 | Rate: 12.4/s | ETA: 22.0min
+2026-01-25 23:42:14,735 - INFO - Progress: 58,000/73,833 (78.6%) | With data: 10,287 | No new: 47,679 | Errors: 34 | Measurements: 67,443 | Rate: 12.4/s | ETA: 21.3min
+2026-01-25 23:42:53,152 - INFO - Progress: 58,500/73,833 (79.2%) | With data: 10,293 | No new: 48,173 | Errors: 34 | Measurements: 67,460 | Rate: 12.4/s | ETA: 20.6min
+2026-01-25 23:43:30,619 - INFO - Progress: 59,000/73,833 (79.9%) | With data: 10,294 | No new: 48,672 | Errors: 34 | Measurements: 67,464 | Rate: 12.4/s | ETA: 19.9min
+2026-01-25 23:44:08,294 - INFO - Progress: 59,500/73,833 (80.6%) | With data: 10,294 | No new: 49,171 | Errors: 35 | Measurements: 67,464 | Rate: 12.4/s | ETA: 19.3min
+2026-01-25 23:44:46,811 - INFO - Progress: 60,000/73,833 (81.3%) | With data: 10,294 | No new: 49,670 | Errors: 36 | Measurements: 67,464 | Rate: 12.4/s | ETA: 18.6min
+2026-01-25 23:45:25,859 - INFO - Progress: 60,500/73,833 (81.9%) | With data: 10,315 | No new: 50,147 | Errors: 38 | Measurements: 67,521 | Rate: 12.4/s | ETA: 17.9min
+2026-01-25 23:46:04,033 - INFO - Progress: 61,000/73,833 (82.6%) | With data: 10,317 | No new: 50,645 | Errors: 38 | Measurements: 67,537 | Rate: 12.4/s | ETA: 17.2min
+2026-01-25 23:46:41,599 - INFO - Progress: 61,500/73,833 (83.3%) | With data: 10,319 | No new: 51,143 | Errors: 38 | Measurements: 67,548 | Rate: 12.4/s | ETA: 16.5min
+2026-01-25 23:47:18,913 - INFO - Progress: 62,000/73,833 (84.0%) | With data: 10,322 | No new: 51,640 | Errors: 38 | Measurements: 67,553 | Rate: 12.4/s | ETA: 15.9min
+2026-01-25 23:47:57,649 - INFO - Progress: 62,500/73,833 (84.7%) | With data: 10,348 | No new: 52,114 | Errors: 38 | Measurements: 67,668 | Rate: 12.4/s | ETA: 15.2min
+2026-01-25 23:48:37,048 - INFO - Progress: 63,000/73,833 (85.3%) | With data: 10,390 | No new: 52,572 | Errors: 38 | Measurements: 67,816 | Rate: 12.4/s | ETA: 14.5min
+2026-01-25 23:49:15,898 - INFO - Progress: 63,500/73,833 (86.0%) | With data: 10,399 | No new: 53,063 | Errors: 38 | Measurements: 67,840 | Rate: 12.4/s | ETA: 13.8min
+2026-01-25 23:49:54,172 - INFO - Progress: 64,000/73,833 (86.7%) | With data: 10,401 | No new: 53,561 | Errors: 38 | Measurements: 67,851 | Rate: 12.4/s | ETA: 13.2min
+2026-01-25 23:50:34,856 - INFO - Progress: 64,500/73,833 (87.4%) | With data: 10,407 | No new: 54,053 | Errors: 40 | Measurements: 67,880 | Rate: 12.4/s | ETA: 12.5min
+2026-01-25 23:51:13,005 - INFO - Progress: 65,000/73,833 (88.0%) | With data: 10,411 | No new: 54,549 | Errors: 40 | Measurements: 67,905 | Rate: 12.4/s | ETA: 11.8min
+2026-01-25 23:51:49,884 - INFO - Progress: 65,500/73,833 (88.7%) | With data: 10,412 | No new: 55,048 | Errors: 40 | Measurements: 67,910 | Rate: 12.5/s | ETA: 11.2min
+2026-01-25 23:52:27,513 - INFO - Progress: 66,000/73,833 (89.4%) | With data: 10,419 | No new: 55,541 | Errors: 40 | Measurements: 67,941 | Rate: 12.5/s | ETA: 10.5min
+2026-01-25 23:53:04,895 - INFO - Progress: 66,500/73,833 (90.1%) | With data: 10,431 | No new: 56,029 | Errors: 40 | Measurements: 68,027 | Rate: 12.5/s | ETA: 9.8min
+2026-01-25 23:53:42,336 - INFO - Progress: 67,000/73,833 (90.7%) | With data: 10,441 | No new: 56,519 | Errors: 40 | Measurements: 68,094 | Rate: 12.5/s | ETA: 9.1min
+2026-01-25 23:54:21,797 - INFO - Progress: 67,500/73,833 (91.4%) | With data: 10,466 | No new: 56,993 | Errors: 41 | Measurements: 68,168 | Rate: 12.5/s | ETA: 8.5min
+2026-01-25 23:54:58,112 - INFO - Progress: 68,000/73,833 (92.1%) | With data: 10,466 | No new: 57,493 | Errors: 41 | Measurements: 68,168 | Rate: 12.5/s | ETA: 7.8min
+2026-01-25 23:55:35,639 - INFO - Progress: 68,500/73,833 (92.8%) | With data: 10,473 | No new: 57,986 | Errors: 41 | Measurements: 68,220 | Rate: 12.5/s | ETA: 7.1min
+2026-01-25 23:56:13,847 - INFO - Progress: 69,000/73,833 (93.5%) | With data: 10,475 | No new: 58,484 | Errors: 41 | Measurements: 68,235 | Rate: 12.5/s | ETA: 6.4min
+2026-01-25 23:56:51,097 - INFO - Progress: 69,500/73,833 (94.1%) | With data: 10,480 | No new: 58,979 | Errors: 41 | Measurements: 68,243 | Rate: 12.5/s | ETA: 5.8min
+2026-01-25 23:57:27,997 - INFO - Progress: 70,000/73,833 (94.8%) | With data: 10,484 | No new: 59,475 | Errors: 41 | Measurements: 68,251 | Rate: 12.5/s | ETA: 5.1min
+2026-01-25 23:58:05,312 - INFO - Progress: 70,500/73,833 (95.5%) | With data: 10,484 | No new: 59,975 | Errors: 41 | Measurements: 68,251 | Rate: 12.5/s | ETA: 4.4min
+2026-01-25 23:58:43,229 - INFO - Progress: 71,000/73,833 (96.2%) | With data: 10,489 | No new: 60,470 | Errors: 41 | Measurements: 68,256 | Rate: 12.5/s | ETA: 3.8min
+2026-01-25 23:59:21,168 - INFO - Progress: 71,500/73,833 (96.8%) | With data: 10,490 | No new: 60,969 | Errors: 41 | Measurements: 68,261 | Rate: 12.5/s | ETA: 3.1min
+2026-01-25 23:59:57,965 - INFO - Progress: 72,000/73,833 (97.5%) | With data: 10,491 | No new: 61,468 | Errors: 41 | Measurements: 68,264 | Rate: 12.5/s | ETA: 2.4min
+2026-01-26 00:00:36,457 - INFO - Progress: 72,500/73,833 (98.2%) | With data: 10,496 | No new: 61,963 | Errors: 41 | Measurements: 68,340 | Rate: 12.5/s | ETA: 1.8min
+2026-01-26 00:01:15,232 - INFO - Progress: 73,000/73,833 (98.9%) | With data: 10,497 | No new: 62,462 | Errors: 41 | Measurements: 68,344 | Rate: 12.5/s | ETA: 1.1min
+2026-01-26 00:01:54,270 - INFO - Progress: 73,500/73,833 (99.5%) | With data: 10,504 | No new: 62,955 | Errors: 41 | Measurements: 68,363 | Rate: 12.5/s | ETA: 0.4min
+2026-01-26 00:02:20,042 - INFO - Progress: 73,833/73,833 (100.0%) | With data: 10,505 | No new: 63,287 | Errors: 41 | Measurements: 68,376 | Rate: 12.5/s | ETA: 0.0min
+2026-01-26 00:02:20,048 - INFO - ============================================================
+2026-01-26 00:02:20,048 - INFO - DOWNLOAD COMPLETE
+2026-01-26 00:02:20,048 - INFO - ============================================================
+2026-01-26 00:02:20,048 - INFO - Total sites processed: 73,833
+2026-01-26 00:02:20,048 - INFO - Sites with new measurements: 10,505
+2026-01-26 00:02:20,048 - INFO - Sites with no new measurements: 63,287
+2026-01-26 00:02:20,048 - INFO - Already processed (skipped): 0
+2026-01-26 00:02:20,048 - INFO - Errors: 41
+2026-01-26 00:02:20,048 - INFO - Total new measurements found: 68,376
+2026-01-26 00:02:20,048 - INFO - Total time: 98.2 minutes
+2026-01-26 00:02:20,049 - INFO - 
+First 20 errors:
+2026-01-26 00:02:20,049 - INFO -   01574318: HTML error page (site not found)
+2026-01-26 00:02:20,049 - INFO -   01575734: HTML error page (site not found)
+2026-01-26 00:02:20,049 - INFO -   015757495: HTML error page (site not found)
+2026-01-26 00:02:20,049 - INFO -   0157578120: HTML error page (site not found)
+2026-01-26 00:02:20,049 - INFO -   01575952: HTML error page (site not found)
+2026-01-26 00:02:20,049 - INFO -   015760852: HTML error page (site not found)
+2026-01-26 00:02:20,049 - INFO -   01576303: HTML error page (site not found)
+2026-01-26 00:02:20,049 - INFO -   015767745: HTML error page (site not found)
+2026-01-26 00:02:20,049 - INFO -   01577245: HTML error page (site not found)
+2026-01-26 00:02:20,049 - INFO -   01577180: HTML error page (site not found)
+2026-01-26 00:02:20,049 - INFO -   01577355: HTML error page (site not found)
+2026-01-26 00:02:20,049 - INFO -   01577419: HTML error page (site not found)
+2026-01-26 00:02:20,049 - INFO -   01577980: HTML error page (site not found)
+2026-01-26 00:02:20,050 - INFO -   01578143: HTML error page (site not found)
+2026-01-26 00:02:20,050 - INFO -   015783428: HTML error page (site not found)
+2026-01-26 00:02:20,050 - INFO -   015783478: HTML error page (site not found)
+2026-01-26 00:02:20,050 - INFO -   01578352: HTML error page (site not found)
+2026-01-26 00:02:20,050 - INFO -   01578367: HTML error page (site not found)
+2026-01-26 00:02:20,050 - INFO -   01578395: HTML error page (site not found)
+2026-01-26 00:02:20,050 - INFO -   01578428: HTML error page (site not found)
